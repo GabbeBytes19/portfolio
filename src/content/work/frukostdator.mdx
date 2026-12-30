@@ -1,0 +1,29 @@
+---
+title: Breakfast computers for a science museum
+summary: Two interactive exhibits for Fenomenmagasinet in Linköping. Visitors scan their breakfast and see how far it would take them running, or what it costs the climate.
+size: project
+order: 3
+when: "2026"
+role: Built by two people
+tools: Python, PyQt5, React
+repo: https://github.com/GabbeBytes19/Frukostdator
+image: ../../assets/frukostdator.png
+imageAlt: Result screen from Frukostdator with energy, running distance, sugar, fat and protein for a breakfast.
+---
+import FrukostDemo from '../../components/FrukostDemo.astro';
+
+Frukostdator answers a question a ten-year-old might actually ask: how far could I run on this breakfast? A visitor enters their age, scans food with a barcode reader and gets the answer as a distance to a real place near Linköping. Sugar is shown as a stack of cubes against the recommended limit.
+
+Its sibling, Miljödator, uses the same foods to show greenhouse gases, land use and freshwater, compared with everyday things like driving or showering.
+
+## Try it
+
+This is the browser version, in Swedish. The museum uses a barcode reader. Here you can tap the food instead.
+
+<FrukostDemo />
+
+## Built to be left alone
+
+Both exhibits run in full screen on small computers in the museum, so they have to look after themselves. A barcode reader behaves like a keyboard, which keeps the hardware simple, and the screen resets on its own when a visitor walks away. The graphics in the museum version are drawn directly in code, without a chart library.
+
+The nutrition data comes from the Swedish national food database and the climate data from SAFAD at the Swedish University of Agricultural Sciences.

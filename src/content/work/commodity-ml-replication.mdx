@@ -1,0 +1,66 @@
+---
+title: Does machine learning predict commodity returns?
+summary: I replicated a published study on 21 commodity futures with free data. The headline result shrank, and what was left came from a data problem in one market.
+size: featured
+order: 2
+when: Autumn 2026, exchange semester at NYCU, Taiwan
+role: Sole author of the replication
+tools: Python, LightGBM, scikit-learn
+---
+import Bars from '../../components/Bars.astro';
+import Report from '../../components/Report.astro';
+
+[Wang and Zhang (2024)](https://scholar.google.com/scholar?q=Predictability+of+commodity+futures+returns+with+machine+learning+models), in the *Journal of Futures Markets*, find that a gradient-boosted tree model, LightGBM, predicts monthly commodity returns better than simple benchmarks. Their long–short portfolio reaches a Sharpe ratio of 2.07.
+
+I rebuilt the study with the same features, models and portfolio rule. The original prices are licensed from Bloomberg, so I used free prices from Yahoo Finance for 21 of the 22 commodities. Then I asked two questions the paper doesn’t: does the result hold in other periods, and where does it come from?
+
+<Bars
+  title="The Sharpe ratio of the LightGBM portfolio never gets back to the published level"
+  rows={[
+    { label: 'Published, 2016–2018', value: 2.07 },
+    { label: 'My replication, same period', value: 0.77, strong: true },
+    { label: 'Same, lean hogs corrected', value: -0.88, strong: true },
+    { label: 'All seven periods, 2010–2025', value: 0.15, strong: true },
+  ]}
+/>
+
+## It first looked like it worked
+
+In the paper’s own test period, LightGBM again tied for the lowest error and had the best portfolio. But its advantage over the simplest benchmark, an AR(1), was 0.5% instead of 3.0%.
+
+## The gain came from lean hogs
+
+Almost all of that advantage came from one market. In Yahoo’s free price series for lean hogs, switching from one futures contract to the next creates jumps around expiry. They come on a fixed calendar, so a flexible model can learn them. Nobody could have traded them.
+
+After I removed the jumps, the AR(1) had the lowest error and the LightGBM portfolio lost money.
+
+## Other periods don’t support it either
+
+I repeated the full procedure on seven consecutive 27-month periods, using only earlier data each time.
+
+<Bars
+  title="LightGBM’s prediction error compared with the AR(1)"
+  unit="%"
+  digits={1}
+  signed
+  rows={[
+    { label: '2010–2012', value: 6.9 },
+    { label: '2012–2014', value: 1.7 },
+    { label: '2014–2016', value: 3.3 },
+    { label: '2016–2018, the paper’s period', value: -0.5, strong: true },
+    { label: '2019–2021', value: 4.7 },
+    { label: '2021–2023', value: 0.1 },
+    { label: '2023–2025', value: -1.1 },
+  ]}
+  note="Above zero means LightGBM is worse. Average over 21 commodities, before correcting lean hogs."
+/>
+
+LightGBM beats the AR(1) in one of the six other periods, and in that one other models did better still.
+
+## What I take from it
+
+- **Data hygiene decides results** when the signal is this weak. One unadjusted contract roll in one market changed the ranking.
+- **One short test period is not enough** to rank seven models or judge a strategy.
+- **My replication has limits.** Free data isn’t Bloomberg data, and two of the paper’s predictors weren’t available to me. I can’t say the original result is wrong, only that it didn’t survive these checks.
+
+<Report />

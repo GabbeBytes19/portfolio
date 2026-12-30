@@ -1,0 +1,46 @@
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+:root {
+  color-scheme: light;
+  --ink: #0a1230;
+  --soft: #4a5270;
+  --line: #d9ddea;
+  --blue: #1f3bff;
+  --pale: #b9c4ff;
+  --grey: #8a91a8;
+  --pad: max(5vw, 20px);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.6 'Schibsted Grotesk Variable', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: 1.375rem; letter-spacing: -0.015em; line-height: 1.2; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+.on-blue :focus-visible { outline-color: #fff; }
+.on-blue a:hover { color: #fff; }
+
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--pad); }
+.band { padding-block: clamp(64px, 9vw, 128px); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 16px; top: 12px; z-index: 10; background: #fff; padding: 8px 14px; }
+
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.btn:hover { background: var(--ink); color: #fff; }
+.btn.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.main:hover { background: var(--ink); border-color: var(--ink); }
+
+input[type='range'] { appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: grab; color: inherit; }
+input[type='range']::-webkit-slider-runnable-track { height: 2px; background: currentColor; }
+input[type='range']::-moz-range-track { height: 2px; background: currentColor; }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -13px; border: 0; border-radius: 50%; background: currentColor; }
+input[type='range']::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

@@ -1,0 +1,6 @@
+---
+// Shows a download link once the PDF has been added to public/.
+import { existsSync } from 'node:fs';
+const file = '/reports/commodity-ml-replication.pdf';
+---
+{existsSync(`public${file}`) && <p><a class="btn main" href={file}>Read the full report (PDF)</a></p>}

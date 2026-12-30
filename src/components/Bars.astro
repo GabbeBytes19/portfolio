@@ -1,0 +1,42 @@
+---
+// Horizontal bars around zero. Values are printed, so nothing depends on colour or hover.
+interface Row { label: string; value: number; strong?: boolean }
+interface Props { rows: Row[]; title: string; unit?: string; digits?: number; note?: string; signed?: boolean }
+const { rows, title, unit = '', digits = 2, note, signed = false } = Astro.props;
+const lo = Math.min(0, ...rows.map((r) => r.value));
+const hi = Math.max(0, ...rows.map((r) => r.value));
+const pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+const show = (v: number) => (signed && v > 0 ? '+' : '') + v.toFixed(digits).replace('-', '−') + unit;
+---
+<figure>
+  <p class="title">{title}</p>
+  <dl>
+    {rows.map((r) => (
+      <div>
+        <dt>{r.label}</dt>
+        <dd>
+          <span class="track">
+            <i class="zero" style={`left:${pct(0)}%`}></i>
+            <i class:list={['bar', { strong: r.strong, neg: r.value < 0 }]} style={`left:${pct(Math.min(0, r.value))}%;width:${Math.max(0.4, pct(Math.max(0, r.value)) - pct(Math.min(0, r.value)))}%`}></i>
+          </span>
+          <b>{show(r.value)}</b>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  {note && <figcaption>{note}</figcaption>}
+</figure>
+<style>
+  .title { font-weight: 700; font-size: 1.125rem; line-height: 1.3; margin-bottom: 16px; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding-block: 7px; }
+  dt { line-height: 1.3; }
+  dd { display: grid; grid-template-columns: minmax(0, 1fr) 4.2rem; gap: 14px; align-items: center; }
+  dd b { text-align: right; }
+  .track { position: relative; height: 22px; }
+  .zero { position: absolute; top: -7px; bottom: -7px; width: 1px; background: var(--ink); }
+  .bar { position: absolute; top: 0; bottom: 0; background: var(--grey); border-radius: 0 4px 4px 0; }
+  .bar.neg { border-radius: 4px 0 0 4px; }
+  .bar.strong { background: var(--blue); }
+  figcaption { font-size: 0.9375rem; color: var(--soft); margin-top: 14px; }
+  @media (max-width: 640px) { dl > div { grid-template-columns: 1fr; } }
+</style>

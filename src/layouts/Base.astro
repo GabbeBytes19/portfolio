@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { profile } from '../data/profile';
+interface Props { title?: string; description?: string }
+const { title, description = `${profile.lead} ${profile.status}` } = Astro.props;
+const full = title ? `${title} – ${profile.name}` : profile.name;
+const hasCv = existsSync(`public${profile.cv}`);
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="name" href="/">{profile.name}</a>
+      <nav aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer id="contact" class="on-blue">
+      <div class="wrap band">
+        <h2>Let’s talk about summer 2027.</h2>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <ul>
+          <li><a href={profile.linkedin}>LinkedIn</a></li>
+          <li><a href={profile.github}>GitHub</a></li>
+          {hasCv && <li><a href={profile.cv}>CV (PDF)</a></li>}
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding-block: 14px; }
+  header a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .name { font-weight: 700; letter-spacing: -0.01em; }
+  nav { display: flex; gap: 24px; }
+  @media (max-width: 480px) { nav { gap: 14px; font-size: 0.9375rem; } header { gap: 8px 12px; } }
+  footer { background: var(--blue); color: #fff; }
+  .mail { display: inline-block; margin-top: 28px; font-size: clamp(1.2rem, 3.6vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 36px; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

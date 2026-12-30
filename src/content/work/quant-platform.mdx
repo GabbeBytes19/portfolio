@@ -1,0 +1,68 @@
+---
+title: Pricing weather against a prediction market
+summary: A research platform that turns weather forecasts into probabilities, compares them with market prices and asks whether the difference survives costs and risk-adjusted sizing.
+size: featured
+order: 1
+when: Summer 2026, alongside a full-time internship
+role: Personal project
+tools: Python, Polars, SciPy, Jupyter, pytest
+repo: https://github.com/GabbeBytes19/Quant-Summer-Project
+---
+import KellyDemo from '../../components/KellyDemo.astro';
+import Calibration from '../../components/Calibration.astro';
+
+Prediction markets let people trade on tomorrow’s maximum temperature in Hong Kong, split into 1 °C buckets. A price of 30 cents means the market gives that bucket about a 30% chance. If I can estimate the probability better than the market does, there may be an edge. Most of this project is about finding out whether that “if” holds.
+
+## Three models, one fair test
+
+I compared three ways of estimating the probabilities:
+
+- **Gaussian:** a normal distribution fitted to historical summer temperatures.
+- **KDE:** the same history without assuming a shape.
+- **Bayesian:** the history as a prior, updated with the forecast available the day before.
+
+The historical fits use 2000 to 2016 only. All scoring happens on later data, and the forecast’s bias and error are estimated from days strictly before the one being scored.
+
+<div class="scroll" tabindex="0" role="region" aria-label="Results table">
+
+| Model | Brier score | Log loss |
+|---|---|---|
+| Gaussian | 0.902 | 2.441 |
+| KDE | 0.902 | 2.383 |
+| Bayesian | 0.740 | 1.523 |
+
+</div>
+
+Lower is better. The more flexible KDE added almost nothing. New information did.
+
+<Calibration />
+
+## From probability to position
+
+A better probability is only useful if it clears the costs. Set what the model believes and what the market charges:
+
+<KellyDemo />
+
+## Backtest
+
+The backtest covers 1,976 resolved markets and buys whichever side the edge favours.
+
+<div class="scroll" tabindex="0" role="region" aria-label="Results table">
+
+| Model | Profit | Expected shortfall | Max drawdown | Sharpe per trade | Trades |
+|---|---|---|---|---|---|
+| Gaussian | 45.2 | 0.219 | 2.13 | 0.102 | 644 |
+| KDE | 45.5 | 0.216 | 1.77 | 0.102 | 648 |
+| Bayesian | 113.5 | 0.160 | 1.15 | 0.129 | 644 |
+
+</div>
+
+The best-calibrated model also had the highest profit and the lowest risk, on almost the same number of trades. Profit is in multiples of a fixed bankroll, without compounding, and assumes every order fills at the quoted price. I read it as a ranking of the models, not as a return I could have earned. The Sharpe ratio is per trade and not annualised.
+
+## Why I don’t call it a trading strategy
+
+- **The spread is assumed.** Historical order books for resolved markets weren’t freely available, so I used a flat 5 points. This is the biggest limitation.
+- **The edge may not be stable.** I haven’t split the backtest period in time to check.
+- **I found look-ahead in my own code.** An early version estimated forecast bias from the whole sample, including future days. I rewrote it with an expanding window and reran everything. The numbers above are from after the fix.
+
+Every design decision, including the ones I reversed, is in the [decisions log](https://github.com/GabbeBytes19/Quant-Summer-Project/blob/main/docs/decisions_log.md).

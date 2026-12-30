@@ -1,0 +1,41 @@
+---
+---
+<figure id="kelly">
+  <div class="inputs">
+    <label for="pm">Model probability <b data-pm></b></label>
+    <input id="pm" type="range" min="2" max="98" step="1" value="42" />
+    <label for="pk">Market price <b data-pk></b></label>
+    <input id="pk" type="range" min="2" max="98" step="1" value="30" />
+  </div>
+  <div class="out" aria-live="polite">
+    <p class="big" data-stake></p>
+    <p data-why></p>
+  </div>
+  <figcaption>The sizing rule from the backtest: quarter Kelly, traded only if the edge is at least 5 points and at least 2 points remain after an assumed 5-point spread (half paid) and a 2% fee.</figcaption>
+</figure>
+<script>
+  import { decide } from '../lib/quant';
+  const root = document.querySelector<HTMLElement>('#kelly')!;
+  const [pm, pk] = root.querySelectorAll<HTMLInputElement>('input');
+  const put = (k: string, v: string) => (root.querySelector(`[data-${k}]`)!.textContent = v);
+  function draw() {
+    const d = decide(Number(pm.value) / 100, Number(pk.value) / 100);
+    put('pm', `${pm.value}%`);
+    put('pk', `${pk.value}%`);
+    const edge = Math.round(Math.abs(d.edge) * 100);
+    const left = (d.effective * 100).toFixed(1).replace('-', '−');
+    put('stake', d.trade ? `Buy ${d.side}, ${(d.stake * 100).toFixed(1)}% of capital` : 'No trade');
+    put('why', edge === 0 ? 'The model agrees with the market.' : `The model sees ${edge} ${edge === 1 ? 'point' : 'points'} of edge on ${d.side}. After costs, ${left} remain.`);
+  }
+  root.addEventListener('input', draw);
+  draw();
+</script>
+<style>
+  figure { border-block: 2px solid var(--ink); padding-block: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 56px; align-items: center; }
+  label { display: flex; justify-content: space-between; }
+  input { color: var(--blue); }
+  .big { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; color: var(--blue); margin-bottom: 10px; }
+  .out { min-height: 8rem; display: flex; flex-direction: column; justify-content: center; }
+  figcaption { grid-column: 1 / -1; font-size: 0.9375rem; color: var(--soft); max-width: 72ch; }
+  @media (max-width: 720px) { figure { grid-template-columns: 1fr; } }
+</style>
