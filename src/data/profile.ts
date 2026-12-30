@@ -7,6 +7,7 @@ export const profile = {
   about:
     'I study applied physics and electrical engineering at Linköping University, with a master’s profile in financial mathematics. I like taking messy data, building a model on it and testing honestly whether the idea holds up.',
   next: 'In the longer term I want to work as a researcher in systematic investing.',
+  offwork: 'Outside of work I like to train, ski, play golf, dive and run half marathons.',
   email: 'gabrielengstrom@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/gabriel-engstrom',
   github: 'https://github.com/GabbeBytes19',
@@ -20,7 +21,10 @@ export const stack = [
   ['TypeScript', 'siTypescript'], ['React', 'siReact'], ['Git', 'siGit'], ['Linux', 'siLinux'],
 ];
 
-export const experience = [
+// link = [text, address], optional
+type Row = { when: string; title: string; role: string; text: string; link?: [string, string] };
+
+export const experience: Row[] = [
   {
     when: 'Summer 2026',
     title: 'Qualcomm',
@@ -31,7 +35,8 @@ export const experience = [
     when: '2026 – now',
     title: 'Unitalent',
     role: 'Software consultant, part-time',
-    text: 'Client projects alongside my studies, from web interfaces to systems with Raspberry Pi and microcontrollers.',
+    text: 'Client projects alongside my studies, including two interactive exhibits for the science museum Fenomenmagasinet. The work ranges from web interfaces to Raspberry Pi and microcontrollers.',
+    link: ['See the museum exhibits', '/work/frukostdator/'],
   },
   {
     when: '2022 – 2024',
@@ -41,7 +46,7 @@ export const experience = [
   },
 ];
 
-export const education = [
+export const education: Row[] = [
   {
     when: '2023 – 2028',
     title: 'Linköping University',
