@@ -38,15 +38,15 @@ const nav = [['home', 'Home'], ['projects', 'Projects'], ['about', 'About me']];
     </header>
     <main id="main"><slot /></main>
     <footer class="on-blue">
-      <div class="wrap">
-        <h2 data-reveal>Say hello</h2>
-        <a class="mail" href={`mailto:${profile.email}`} data-reveal>{profile.email}</a>
-        <ul data-reveal>
+      <div class="wrap"><div data-reveal>
+        <h2>Say hello</h2>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <ul>
           <li><a href={profile.linkedin}>LinkedIn</a></li>
           <li><a href={profile.github}>GitHub</a></li>
           {hasCv && <li><a href={profile.cv}>CV</a></li>}
         </ul>
-      </div>
+      </div></div>
     </footer>
   </body>
 </html>
