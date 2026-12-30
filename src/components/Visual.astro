@@ -3,12 +3,16 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { pdf, PRIOR, update } from '../lib/quant';
+import { COURSE_MAP, shortest } from '../lib/route';
 interface Props { entry: CollectionEntry<'work'> }
 const { entry } = Astro.props;
 const { posterior } = update(31.2);
 const curve = (n: { mean: number; sd: number }) =>
   'M' + Array.from({ length: 101 }, (_, i) => { const t = 24.5 + i * 0.1; return `${(i * 8).toFixed(0)},${(420 - pdf(t, n) * 760).toFixed(1)}`; }).join(' L');
 const sharpe = [{ v: 2.07, l: 'Published' }, { v: 0.77, l: 'My replication' }, { v: -0.88, l: 'Bad data fixed' }];
+// Row r, column c of the course map, scaled to fill the picture.
+const at = ([r, c]: number[]) => [116 + (c - 3) * 47, 14 + r * 43];
+const tour = shortest(COURSE_MAP.stops).map(at);
 const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 212], [200, 330], [222, 362], [540, 380], [505, 400], [470, 412]];
 ---
 <div class:list={['visual', entry.id]}>
@@ -35,6 +39,12 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
         );
       })}
       <line x1="40" x2="760" y1="340" y2="340" />
+    </svg>
+  ) : entry.id === 'route-optimisation' ? (
+    <svg viewBox="0 0 800 500" role="img" aria-label="A map of marked squares with 14 stops, joined by the shortest round trip">
+      {COURSE_MAP.marked.map((p) => { const [x, y] = at(p); return <rect class="sq" x={x + 1} y={y + 1} width="45" height="41" />; })}
+      <path class="tour" pathLength="1" d={`M${tour.map(([x, y]) => `${x + 47},${y + 43}`).join(' L')} Z`} />
+      {tour.map(([x, y], i) => <circle class="stop" cx={x + 47} cy={y + 43} r="10" style={`--i:${i}`} />)}
     </svg>
   ) : (
     <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of a small robot sweeping its surroundings with LiDAR">
@@ -63,6 +73,9 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
   @media (max-width: 560px) { text { font-size: 31px; } .v { font-size: 48px; } }
   .t { fill: var(--soft); }
   line { stroke: var(--ink); stroke-width: 2; }
+  .sq { fill: var(--pale); }
+  .tour { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1; }
+  .stop { fill: var(--ink); stroke: #eef1ff; stroke-width: 3; }
   .autonomous-robot { background: var(--ink); }
   .ring { fill: none; stroke: #fff; stroke-opacity: 0.16; stroke-width: 1.5; }
   .sweep { fill: var(--blue); fill-opacity: 0.55; transform-origin: 400px 260px; }
@@ -78,6 +91,8 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
     :global(.js [data-reveal].in) .b { transform: none; }
     :global(.js [data-reveal]) .v { opacity: 0; transition: opacity 0.4s 1.5s; }
     :global(.js [data-reveal].in) .v { opacity: 1; }
+    :global(.js [data-reveal]) .tour { stroke-dashoffset: 1; transition: stroke-dashoffset 2s 0.5s ease-in-out; }
+    :global(.js [data-reveal].in) .tour { stroke-dashoffset: 0; }
     /* Three turns, then it rests. */
     :global(.js [data-reveal].in) .sweep { animation: turn 3s 0.4s linear 3; }
     :global(.js [data-reveal].in) .hit { animation: ping 3s calc(0.4s + var(--a) * 3s) ease-out 3 both; }
