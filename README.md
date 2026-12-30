@@ -19,4 +19,4 @@ npm run build
 
 The portrait and report show up on the site once the files exist.
 
-`size` in a project file sets its place on the home page: `featured`, `project` or `small`. `page: false` keeps it on the home page only.
+In a project file, `line` is the sentence on the home page. `size: main` gives a full project, `small` a single line. `page: false` means no page of its own.

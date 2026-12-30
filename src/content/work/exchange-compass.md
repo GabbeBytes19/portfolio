@@ -1,5 +1,7 @@
 ---
 title: Exchange Compass
+short: Exchange Compass
+line: "A map of exchange semesters for Linköping students, built with Lovable."
 summary: A map and search tool where Linköping students share courses, housing and advice from their exchange semesters. Built with the AI tool Lovable.
 size: small
 order: 7

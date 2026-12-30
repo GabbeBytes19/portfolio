@@ -1,0 +1,48 @@
+---
+// The model from the quant platform as moving bars: one bar per quarter degree, 24 to 35 °C.
+---
+<div class="bars" aria-hidden="true"></div>
+<script>
+  import { between, topBucket, update } from '../lib/quant';
+  const box = document.querySelector<HTMLElement>('.bars')!;
+  const LO = 24, HI = 35, STEP = 0.25, N = (HI - LO) / STEP;
+  const bars = Array.from({ length: N }, () => box.appendChild(document.createElement('i')));
+  const now = new Array(N).fill(0);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let forecast = 31, running = false, last = 0, intro = still ? 0 : 1;
+
+  function frame(t: number) {
+    const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
+    last = t;
+    // One sweep on load, then the bars rest until someone moves across them.
+    if (intro > 0) { intro = Math.max(0, intro - dt / 2.6); forecast = 31 - 5 * Math.sin(intro * Math.PI * 2) * intro; }
+    const { posterior } = update(forecast);
+    const top = topBucket(posterior).from;
+    const ease = still ? 1 : 1 - Math.exp(-dt * 9);
+    let moving = intro > 0;
+    bars.forEach((b, i) => {
+      const a = LO + i * STEP;
+      const goal = 0.015 + (between(a, a + STEP, posterior) / 0.106) * 0.95;
+      now[i] += (goal - now[i]) * ease;
+      if (Math.abs(goal - now[i]) > 0.001) moving = true;
+      b.style.transform = `scaleY(${now[i].toFixed(4)})`;
+      b.classList.toggle('top', a >= top && a < top + 1);
+    });
+    running = moving;
+    if (moving) requestAnimationFrame(frame);
+  }
+  const go = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+  document.querySelector('#home')!.addEventListener('pointermove', (e) => {
+    const r = box.getBoundingClientRect();
+    intro = 0;
+    // The posterior moves less than the forecast, so stretch the range to keep the peak near the pointer.
+    forecast = 29.7 + (((e as PointerEvent).clientX - r.left) / r.width - 0.5) * 15;
+    go();
+  });
+  go();
+</script>
+<style>
+  .bars { display: flex; align-items: flex-end; gap: clamp(2px, 0.4vw, 6px); height: 100%; }
+  .bars :global(i) { flex: 1; height: 100%; background: #fff; opacity: 0.32; transform: scaleY(0.015); transform-origin: bottom; transition: opacity 0.25s; }
+  .bars :global(i.top) { opacity: 1; }
+</style>

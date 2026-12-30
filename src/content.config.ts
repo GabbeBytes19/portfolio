@@ -7,9 +7,12 @@ const work = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // short = name in the project index, line = the one sentence on the home page
+      short: z.string(),
+      line: z.string(),
       summary: z.string(),
-      // featured = large, project = medium, small = one row
-      size: z.enum(['featured', 'project', 'small']),
+      // main = full project on the home page, small = one line under "Smaller things"
+      size: z.enum(['main', 'small']),
       order: z.number(),
       when: z.string().optional(),
       tools: z.string(),

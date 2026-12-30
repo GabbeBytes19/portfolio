@@ -1,9 +1,10 @@
 // Every personal fact on the site lives here. Edit this file to update the home page.
 export const profile = {
   name: 'Gabriel Engström',
-  lead: 'I build probability models, then check whether the edge survives honest testing.',
-  status:
-    'M.Sc. student in applied physics and electrical engineering at Linköping University, specialising in financial mathematics. Looking for a quant internship in summer 2027.',
+  lead: 'Financial mathematics student looking for a quant internship in summer 2027.',
+  about:
+    'I study applied physics and electrical engineering at Linköping University, with a master’s profile in financial mathematics. I like taking messy data, building a model on it and testing honestly whether the idea holds up.',
+  next: 'In the longer term I want to work as a researcher in systematic investing.',
   email: 'gabrielengstrom@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/gabriel-engstrom',
   github: 'https://github.com/GabbeBytes19',
@@ -12,21 +13,21 @@ export const profile = {
 
 export const experience = [
   {
-    when: 'Jun – Aug 2026',
-    title: 'Software engineering intern, ADAS',
-    place: 'Qualcomm',
-    text: 'Extended an in-house annotation tool that produces ground-truth labels for road-object-detection models. Python backend, React and TypeScript frontend, in a two-person team. Several of the features became part of the users’ daily work.',
+    when: 'Summer 2026',
+    title: 'Qualcomm',
+    role: 'Software engineering intern',
+    text: 'Extended an in-house tool that labels data for road-object-detection models, in a two-person team. Python, React and TypeScript. Several of the features became part of the users’ daily work.',
   },
   {
     when: '2026 – now',
-    title: 'Software consultant, part-time',
-    place: 'Unitalent',
-    text: 'Client projects alongside full-time studies, from web interfaces to systems with Raspberry Pi and microcontrollers.',
+    title: 'Unitalent',
+    role: 'Software consultant, part-time',
+    text: 'Client projects alongside my studies, from web interfaces to systems with Raspberry Pi and microcontrollers.',
   },
   {
     when: '2022 – 2024',
-    title: 'Study coach, mathematics',
-    place: 'Allakando',
+    title: 'Allakando',
+    role: 'Study coach, mathematics',
     text: 'Tutored students from primary school to university level.',
   },
 ];
@@ -34,20 +35,20 @@ export const experience = [
 export const education = [
   {
     when: '2023 – 2028',
-    title: 'M.Sc. Applied Physics and Electrical Engineering',
-    place: 'Linköping University',
+    title: 'Linköping University',
+    role: 'M.Sc. Applied Physics and Electrical Engineering',
     text: 'Master’s profile in financial mathematics. Expected graduation 2028.',
   },
   {
     when: 'Autumn 2026',
-    title: 'Exchange semester',
-    place: 'National Yang Ming Chiao Tung University, Taiwan',
-    text: 'Replicated a published machine learning study on commodity futures.',
+    title: 'NYCU, Taiwan',
+    role: 'Exchange semester',
+    text: 'National Yang Ming Chiao Tung University. Replicated a published machine learning study on commodity futures.',
   },
   {
     when: '2022 – 2023',
-    title: 'M.Sc. Industrial Engineering and Management, first year',
-    place: 'Luleå University of Technology',
+    title: 'Luleå University of Technology',
+    role: 'Industrial engineering and management, first year',
     text: 'Member of Luleå Capital Management, the student investment society. Wrote its newsletter and led weekly market meetings.',
   },
 ];

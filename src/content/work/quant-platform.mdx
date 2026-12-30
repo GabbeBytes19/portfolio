@@ -1,17 +1,22 @@
 ---
 title: Pricing weather against a prediction market
+short: Weather and markets
+line: "I turned weather forecasts into probabilities and tested them against real market prices."
 summary: A research platform that turns weather forecasts into probabilities, compares them with market prices and asks whether the difference survives costs and risk-adjusted sizing.
-size: featured
+size: main
 order: 1
 when: Summer 2026, alongside a full-time internship
 role: Personal project
 tools: Python, Polars, SciPy, Jupyter, pytest
 repo: https://github.com/GabbeBytes19/Quant-Summer-Project
 ---
+import BayesDemo from '../../components/BayesDemo.astro';
 import KellyDemo from '../../components/KellyDemo.astro';
 import Calibration from '../../components/Calibration.astro';
 
 Prediction markets let people trade on tomorrow’s maximum temperature in Hong Kong, split into 1 °C buckets. A price of 30 cents means the market gives that bucket about a 30% chance. If I can estimate the probability better than the market does, there may be an edge. Most of this project is about finding out whether that “if” holds.
+
+<BayesDemo />
 
 ## Three models, one fair test
 
