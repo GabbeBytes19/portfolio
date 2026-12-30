@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
+    "dev": "npm run demo && astro dev",
     "build": "npm run demo && astro check && astro build",
     "demo": "node scripts/build-demo.mjs",
     "cv": "node scripts/build-cv.mjs",
