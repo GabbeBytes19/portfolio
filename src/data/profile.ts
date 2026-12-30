@@ -1,7 +1,7 @@
 // Every personal fact on the site lives here. Edit this file to update the home page.
 export const profile = {
   name: 'Gabriel Engström',
-  headline: 'I test ideas with data.',
+  headline: 'I like maths, markets and code.',
   lead: 'Financial mathematics student looking for a quant internship in summer 2027.',
   status: 'Open to internships, summer 2027',
   about:
