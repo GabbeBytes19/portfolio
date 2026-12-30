@@ -1,0 +1,96 @@
+---
+import '../styles/global.css';
+import { existsSync } from 'node:fs';
+import { siGithub } from 'simple-icons';
+import { profile } from '../data/profile';
+interface Props { title?: string; description?: string; home?: boolean }
+const { title, description = `${profile.name}. ${profile.lead}`, home = false } = Astro.props;
+const full = title ? `${title} – ${profile.name}` : profile.name;
+const hasCv = existsSync(`public${profile.cv}`);
+const url = new URL(Astro.url.pathname, Astro.site);
+const nav = [['home', 'Home'], ['projects', 'Projects'], ['about', 'About me'], ['contact', 'Contact']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class:list={{ home }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="name" href={home ? '#home' : '/'}>{profile.name}</a>
+        <nav aria-label="Main">
+          {nav.map(([id, label]) => <a href={home || id === "contact" ? `#${id}` : `/#${id}`} data-spy={id}>{label}</a>)}
+        </nav>
+        <a class="gh" href={profile.github}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={siGithub.path} /></svg>GitHub</a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer id="contact" class="on-blue">
+      <div class="wrap"><div data-reveal>
+        <h2>Say hello</h2>
+        <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <ul>
+          <li><a href={profile.linkedin}>LinkedIn</a></li>
+          <li><a href={profile.github}>GitHub</a></li>
+          {hasCv && <li><a href={profile.cv}>CV</a></li>}
+        </ul>
+      </div></div>
+    </footer>
+  </body>
+</html>
+<script>
+  // Content appears once as it scrolls into view. Without JavaScript everything is simply visible.
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach((el) => seen.observe(el));
+
+  // Mark the menu item for the section in the middle of the screen.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-spy]');
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) for (const a of links) if (a.dataset.spy === e.target.id) {
+      if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-45% 0px -54.9% 0px' });
+  links.forEach((a) => { const t = document.getElementById(a.dataset.spy!); if (t) spy.observe(t); });
+
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 5; background: #fff; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 72px; }
+  header a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .name { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  nav { display: flex; gap: clamp(14px, 3vw, 36px); white-space: nowrap; }
+  .gh { gap: 8px; font-weight: 600; }
+  nav a { background: linear-gradient(currentColor, currentColor) 0 calc(50% + 14px) / 0 2px no-repeat; transition: background-size 0.3s; }
+  nav a:hover, nav a[aria-current] { background-size: 100% 2px; }
+  @media (max-width: 560px) {
+    header .wrap { height: 60px; }
+    header .gh, :global(.home) .name { display: none; }
+    :global(.home) nav { width: 100%; justify-content: space-between; }
+    :global(body:not(.home)) nav a:first-child { display: none; }
+    header { font-size: 0.9375rem; }
+  }
+
+  footer { background: var(--blue); color: #fff; }
+  :global(.home) footer { display: grid; align-items: center; min-height: 58svh; }
+  footer .wrap { padding-block: clamp(64px, 7vw, 104px); }
+  footer h2 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.04em; font-weight: 800; }
+  .mail { display: inline-block; margin-top: 20px; font-size: clamp(1.2rem, 3vw, 2rem); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 40px; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

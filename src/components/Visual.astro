@@ -1,0 +1,102 @@
+---
+// The picture for each project. Every one has the same shape, so the page stays calm.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { pdf, PRIOR, update } from '../lib/quant';
+import { COURSE_MAP, shortest } from '../lib/route';
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const { posterior } = update(31.2);
+const curve = (n: { mean: number; sd: number }) =>
+  'M' + Array.from({ length: 101 }, (_, i) => { const t = 24.5 + i * 0.1; return `${(i * 8).toFixed(0)},${(420 - pdf(t, n) * 760).toFixed(1)}`; }).join(' L');
+const sharpe = [{ v: 2.07, l: 'Published' }, { v: 0.77, l: 'My replication' }, { v: -0.88, l: 'Bad data fixed' }];
+// Row r, column c of the course map, scaled to fill the picture.
+const at = ([r, c]: number[]) => [116 + (c - 3) * 47, 14 + r * 43];
+const tour = shortest(COURSE_MAP.stops).map(at);
+const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 212], [200, 330], [222, 362], [540, 380], [505, 400], [470, 412]];
+---
+<div class:list={['visual', entry.id]}>
+  {entry.data.image ? (
+    <Image src={entry.data.image} alt={entry.data.imageAlt ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 420px" />
+  ) : entry.id === 'quant-platform' ? (
+    <svg viewBox="0 0 800 500" role="img" aria-label="A wide curve for the usual climate and a narrower one after the forecast is added">
+      <path class="wide" pathLength="1" d={curve(PRIOR)} />
+      <path class="narrow" d={curve(posterior)} />
+      <text x="262" y="262" text-anchor="end">Before</text>
+      <text x="575" y="180">After</text>
+    </svg>
+  ) : entry.id === 'commodity-ml-replication' ? (
+    <svg viewBox="0 0 800 500" role="img" aria-label="Sharpe ratio: 2.07 published, 0.77 in my replication, minus 0.88 after bad data was fixed">
+      <text x="60" y="52" class="t">Sharpe ratio</text>
+      {sharpe.map(({ v, l }, i) => {
+        const h = Math.abs(v) * 118, x = 60 + i * 240;
+        return (
+          <g>
+            <rect class:list={['b', { neg: v < 0 }]} style={`--i:${i}`} x={x} y={v < 0 ? 340 : 340 - h} width="200" height={h} />
+            <text x={x + 100} y={v < 0 ? 340 + h / 2 + 12 : 340 - h + 54} class="v" text-anchor="middle">{v.toFixed(2).replace('-', '−')}</text>
+            <text x={x + 100} y={v < 0 ? 325 : 372} text-anchor="middle">{l}</text>
+          </g>
+        );
+      })}
+      <line x1="40" x2="760" y1="340" y2="340" />
+    </svg>
+  ) : entry.id === 'route-optimisation' ? (
+    <svg viewBox="0 0 800 500" role="img" aria-label="A map of marked squares with 14 stops, joined by the shortest round trip">
+      {COURSE_MAP.marked.map((p) => { const [x, y] = at(p); return <rect class="sq" x={x + 1} y={y + 1} width="45" height="41" />; })}
+      <path class="tour" pathLength="1" d={`M${tour.map(([x, y]) => `${x + 47},${y + 43}`).join(' L')} Z`} />
+      {tour.map(([x, y], i) => <circle class="stop" cx={x + 47} cy={y + 43} r="10" style={`--i:${i}`} />)}
+    </svg>
+  ) : (
+    <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of a small robot sweeping its surroundings with LiDAR">
+      {[90, 160, 230].map((r) => <circle class="ring" cx="400" cy="260" r={r} />)}
+      <g class="sweep"><path d="M400,260 L400,30 A230,230 0 0 1 562.6,97.4 Z" /></g>
+      {hits.map(([x, y]) => <circle class="hit" cx={x} cy={y} r="7" style={`--a:${(((Math.atan2(x - 400, 260 - y) / Math.PI + 2) % 2) / 2).toFixed(3)}`} />)}
+      <rect x="372" y="226" width="56" height="68" rx="10" class="bot" />
+      <path d="M362,234v18M362,268v18M438,234v18M438,268v18" class="wheel" />
+      <circle cx="400" cy="246" r="9" class="eye" />
+    </svg>
+  )}
+</div>
+<style>
+  .visual { aspect-ratio: 16 / 10; overflow: hidden; background: #eef1ff; }
+  .visual :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  svg { display: block; width: 100%; height: 100%; }
+  text { font: 500 31px 'Schibsted Grotesk Variable', sans-serif; fill: var(--ink); }
+  .quant-platform { background: var(--blue); }
+  .quant-platform text { fill: #fff; }
+  .wide { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 1; }
+  .narrow { fill: #fff; fill-opacity: 0.92; transform-origin: 0 420px; }
+
+  .b { fill: var(--blue); transform-origin: 0 340px; }
+  .b.neg { fill: var(--ink); }
+  .v { font-size: 48px; font-weight: 700; fill: #fff; letter-spacing: -0.02em; }
+  .t { fill: var(--soft); }
+  line { stroke: var(--ink); stroke-width: 2; }
+  .sq { fill: var(--pale); }
+  .tour { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1; }
+  .stop { fill: var(--ink); stroke: #eef1ff; stroke-width: 3; }
+  .autonomous-robot { background: var(--ink); }
+  .ring { fill: none; stroke: #fff; stroke-opacity: 0.16; stroke-width: 1.5; }
+  .sweep { fill: var(--blue); fill-opacity: 0.55; transform-origin: 400px 260px; }
+  .hit { fill: #fff; }
+  .bot { fill: #fff; } .wheel { stroke: #fff; stroke-width: 9; stroke-linecap: round; } .eye { fill: var(--blue); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js [data-reveal]) .wide { stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s 0.3s ease-in-out; }
+    :global(.js [data-reveal].in) .wide { stroke-dashoffset: 0; }
+    :global(.js [data-reveal]) .narrow { transform: scaleY(0); transition: transform 0.9s 1.2s cubic-bezier(0.2, 0.9, 0.2, 1); }
+    :global(.js [data-reveal].in) .narrow { transform: none; }
+    :global(.js [data-reveal]) .b { transform: scaleY(0); transition: transform 0.7s calc(0.35s + var(--i) * 0.35s) cubic-bezier(0.2, 0.9, 0.2, 1); }
+    :global(.js [data-reveal].in) .b { transform: none; }
+    :global(.js [data-reveal]) .v { opacity: 0; transition: opacity 0.4s 1.5s; }
+    :global(.js [data-reveal].in) .v { opacity: 1; }
+    :global(.js [data-reveal]) .tour { stroke-dashoffset: 1; transition: stroke-dashoffset 2s 0.5s ease-in-out; }
+    :global(.js [data-reveal].in) .tour { stroke-dashoffset: 0; }
+    /* Three turns, then it rests. */
+    :global(.js [data-reveal].in) .sweep { animation: turn 3s 0.4s linear 3; }
+    :global(.js [data-reveal].in) .hit { animation: ping 3s calc(0.4s + var(--a) * 3s) ease-out 3 both; }
+    a:hover .visual :global(img) { transform: scale(1.03); }
+  }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes ping { from { opacity: 1; } 90% { opacity: 0.35; } to { opacity: 1; } }
+</style>

@@ -1,0 +1,63 @@
+// Every personal fact on the site lives here. Edit this file to update the home page.
+export const profile = {
+  name: 'Gabriel Engström',
+  headline: 'I test ideas with data.',
+  lead: 'Financial mathematics student looking for a quant internship in summer 2027.',
+  status: 'Open to internships, summer 2027',
+  about:
+    'I study applied physics and electrical engineering at Linköping University, with a master’s profile in financial mathematics. I like taking messy data, building a model on it and testing honestly whether the idea holds up.',
+  next: 'In the longer term I want to work as a researcher in systematic investing.',
+  email: 'gabrielengstrom@hotmail.com',
+  linkedin: 'https://www.linkedin.com/in/gabriel-engstrom',
+  github: 'https://github.com/GabbeBytes19',
+  cv: '/cv/Gabriel_Engstrom_CV.pdf',
+};
+
+// [label, icon name in the simple-icons package]
+export const stack = [
+  ['Python', 'siPython'], ['pandas', 'siPandas'], ['Polars', 'siPolars'], ['SciPy', 'siScipy'], ['scikit-learn', 'siScikitlearn'],
+  ['C++', 'siCplusplus'], ['SQL', ''], ['R', 'siR'], ['MATLAB', ''], ['Julia', 'siJulia'],
+  ['TypeScript', 'siTypescript'], ['React', 'siReact'], ['Git', 'siGit'], ['Linux', 'siLinux'],
+];
+
+export const experience = [
+  {
+    when: 'Summer 2026',
+    title: 'Qualcomm',
+    role: 'Software engineering intern',
+    text: 'Extended an in-house tool that labels data for road-object-detection models, in a two-person team. Python, React and TypeScript. Several of the features became part of the users’ daily work.',
+  },
+  {
+    when: '2026 – now',
+    title: 'Unitalent',
+    role: 'Software consultant, part-time',
+    text: 'Client projects alongside my studies, from web interfaces to systems with Raspberry Pi and microcontrollers.',
+  },
+  {
+    when: '2022 – 2024',
+    title: 'Allakando',
+    role: 'Study coach, mathematics',
+    text: 'Tutored students from primary school to university level.',
+  },
+];
+
+export const education = [
+  {
+    when: '2023 – 2028',
+    title: 'Linköping University',
+    role: 'M.Sc. Applied Physics and Electrical Engineering',
+    text: 'Master’s profile in financial mathematics. Expected graduation 2028.',
+  },
+  {
+    when: 'Autumn 2026',
+    title: 'NYCU, Taiwan',
+    role: 'Exchange semester',
+    text: 'National Yang Ming Chiao Tung University. Replicated a published machine learning study on commodity futures.',
+  },
+  {
+    when: '2022 – 2023',
+    title: 'Luleå University of Technology',
+    role: 'Industrial engineering and management, first year',
+    text: 'Member of Luleå Capital Management, the student investment society. Wrote its newsletter and led weekly market meetings.',
+  },
+];

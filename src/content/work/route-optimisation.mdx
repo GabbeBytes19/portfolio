@@ -1,0 +1,43 @@
+---
+title: The shortest route that sees everything
+short: Route optimisation
+line: "Cover a whole map in as few stops as possible, then find the shortest way around."
+summary: A course project in optimisation. First choose where to stop so that everything important is seen, then find the shortest round trip. The optimised route was 44% shorter than the baseline.
+kind: "Course project, 2025"
+size: main
+order: 3
+when: "Spring 2025"
+role: Course project, Linköping University
+tools: Julia, JuMP, HiGHS
+---
+import RouteDemo from '../../components/RouteDemo.astro';
+
+A microscope can only see a small part of a sample at a time. A drone sees only the ground below it. Both face the same two questions: where should I stop, and in which order?
+
+## Try it
+
+<RouteDemo />
+
+## What the model does
+
+The course supplied the maps, the mathematical formulation and a simple baseline. I implemented the optimisation models in Julia.
+
+The first model picks the fewest stops that still cover every marked square. The second finds the shortest round trip between them. Solved directly, it tends to return several small loops instead of one route. So the program looks for loops, forbids one, and solves again until a single route is left.
+
+## What I learned from it
+
+<div class="scroll">
+
+| On one of the course maps | Stops | Route |
+| --- | --- | --- |
+| Baseline | 15 | 70.4 |
+| Fewest stops, visited in listed order | 14 | 66.5 |
+| Fewest stops, shortest route | 14 | 39.7 |
+
+</div>
+
+Removing a stop barely helped. Most of the gain came from the order of the visits.
+
+There is a limit to what this proves. Each step is optimal on its own, but the two are solved one after the other. Another set of 14 stops could allow a shorter route.
+
+The demo above is a smaller version written in TypeScript for this page. It solves both steps exactly while you draw.

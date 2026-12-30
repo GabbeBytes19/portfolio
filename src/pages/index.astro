@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import HeroBars from '../components/HeroBars.astro';
+import Stack from '../components/Stack.astro';
+import Visual from '../components/Visual.astro';
+import { profile, experience, education } from '../data/profile';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const main = work.filter((w) => w.data.size === 'main');
+const small = work.filter((w) => w.data.size === 'small');
+const hasCv = existsSync(`public${profile.cv}`);
+// Add src/assets/portrait.jpg (or .png/.webp) and it appears at the top and under "About me".
+const portrait = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
+const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', rows: education }];
+---
+<Base home>
+  <section id="home" class="wrap">
+    <div class="intro">
+      {portrait && <Image class="face" src={portrait} alt={profile.name} width={240} height={240} loading="eager" />}
+      <p class="status">{profile.status}</p>
+      <h1>Hey, I’m {profile.name.split(' ')[0]}.<br />{profile.headline}</h1>
+      <p class="lead">{profile.lead}</p>
+      <p class="actions"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></p>
+      <p class="links">{hasCv && <a href={profile.cv}>CV</a>}<a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></p>
+    </div>
+    <div class="model on-blue">
+      <p><b>My temperature model</b><br />Move across it to change the forecast.</p>
+      <div class="plot"><HeroBars /></div>
+    </div>
+  </section>
+
+  <section class="wrap stack" data-reveal>
+    <h2>Tech stack</h2>
+    <Stack />
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2 data-reveal>Projects</h2>
+    <div class="grid">
+      {main.map((w, i) => {
+        const href = w.data.page ? `/work/${w.id}/` : w.data.repo;
+        const Tag = href ? 'a' : 'div';
+        return (
+          <article id={w.id} data-reveal style={`--d:${(i % 3) * 0.09}s`}>
+            <Tag {...(href ? { href } : {})} class="card">
+              <Visual entry={w} />
+              <div class="text">
+                {w.data.kind && <p class="kind">{w.data.kind}</p>}
+                <h3>{w.data.title}</h3>
+                <p>{w.data.line}</p>
+                <ul class="tags">{w.data.tools.split(', ').slice(0, 3).map((t) => <li>{t}</li>)}</ul>
+                {href && <span class="more">{w.data.page ? 'View project' : 'View code'}</span>}
+              </div>
+            </Tag>
+          </article>
+        );
+      })}
+    </div>
+    <ul class="small" data-reveal>{small.map((w) => <li><a href={w.data.repo}>{w.data.title}</a><span>{w.data.line}</span></li>)}</ul>
+  </section>
+
+  <section id="about">
+    <div class="wrap columns">
+      <div data-reveal>
+        <h2>About me</h2>
+        <p>{profile.about}</p>
+        <p>{profile.next}</p>
+        {hasCv && <a class="btn" href={profile.cv}>Read my CV</a>}
+      </div>
+      {lists.map(({ title, rows }, i) => (
+        <div data-reveal style={`--d:${(i + 1) * 0.09}s`}>
+          <h2>{title}</h2>
+          <ol>
+            {rows.map((r) => <li><h3>{r.title}</h3><p class="role">{r.role}</p><p class="when">{r.when}</p><p>{r.text}</p></li>)}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  #home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 5vw, 80px); align-items: center; padding-block: clamp(32px, 6vw, 88px) clamp(48px, 6vw, 88px); }
+  .face { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+  .status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #17a05d; }
+  h1 { font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 800; margin-top: 18px; }
+  .lead { font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.45; color: var(--soft); max-width: 26em; margin-top: 22px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .links { display: flex; gap: 26px; margin-top: 18px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+  .model { display: flex; flex-direction: column; background: var(--blue); color: #fff; border-radius: 22px; padding: 24px 24px 0; aspect-ratio: 1 / 0.94; overflow: hidden; }
+  .model p { line-height: 1.45; }
+  .plot { flex: 1; min-height: 0; margin-top: 20px; }
+
+  h2 { font-size: clamp(1.6rem, 2.4vw, 2.125rem); letter-spacing: -0.03em; }
+  .stack h2 { margin-bottom: 20px; }
+
+  #projects { padding-block: clamp(64px, 8vw, 112px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+  .grid article { scroll-margin-top: 96px; display: grid; }
+  .card { display: flex; flex-direction: column; height: 100%; text-decoration: none; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: border-color 0.2s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  a.card:hover { color: inherit; border-color: var(--blue); transform: translateY(-5px); }
+  .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 22px 20px; }
+  .text p { color: var(--soft); line-height: 1.5; margin-top: 8px; }
+  .text p.kind { font-size: 0.9375rem; margin: 0 0 6px; }
+  .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags li { background: #eef1ff; border-radius: 7px; padding: 3px 9px; font-size: 0.9375rem; }
+  .more { margin-top: auto; padding-top: 18px; font-weight: 600; color: var(--blue); }
+  .more::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 9px; border: solid; border-width: 2px 2px 0 0; transform: rotate(45deg); transition: translate 0.25s; }
+  a.card:hover .more::after { translate: 5px 0; }
+  .small { list-style: none; padding: 0; margin-top: 40px; }
+  .small li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+  .small a { font-weight: 600; }
+  .small span { color: var(--soft); }
+
+  #about { background: #eef1ff; padding-block: clamp(64px, 8vw, 112px); }
+  .columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(32px, 5vw, 72px); }
+  .columns h2 + p { margin-top: 22px; }
+  .columns > div:first-child p { font-size: 1.1875rem; }
+  .columns p + p { margin-top: 0.8em; }
+  .columns .btn { margin-top: 28px; }
+  ol { list-style: none; padding: 0; margin-top: 26px; }
+  ol li { position: relative; padding: 0 0 30px 26px; }
+  ol li::before { content: ''; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+  ol li::after { content: ''; position: absolute; left: 5px; top: 24px; bottom: 0; width: 2px; background: var(--pale); }
+  ol li:last-child { padding-bottom: 0; }
+  ol h3 { font-size: 1.1875rem; }
+  ol .role { margin-top: 3px; font-weight: 500; line-height: 1.4; }
+  ol .role + p.when { color: var(--soft); margin-top: 0; }
+  ol .when + p { margin-top: 6px; line-height: 1.5; }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .columns { grid-template-columns: 1fr 1fr; }
+    .columns > div:first-child { grid-column: 1 / -1; max-width: 40em; }
+  }
+  @media (max-width: 800px) { #home { grid-template-columns: 1fr; } .model { aspect-ratio: 1 / 0.7; } }
+  @media (max-width: 640px) { .grid, .columns { grid-template-columns: 1fr; } .small li { grid-template-columns: 1fr; } }
+</style>
