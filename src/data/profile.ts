@@ -7,7 +7,7 @@ export const profile = {
   about:
     'I study applied physics and electrical engineering at Linköping University, with a master’s profile in financial mathematics. I like taking messy data, building a model on it and testing honestly whether the idea holds up.',
   next: 'In the longer term I want to work as a researcher in systematic investing.',
-  offwork: 'Outside of work I like to train, ski, play golf, dive and run half marathons.',
+  offwork: 'Outside of work I like to travel, cook, train, ski, play golf, dive and run half marathons.',
   email: 'gabrielengstrom@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/gabriel-engstrom',
   github: 'https://github.com/GabbeBytes19',
