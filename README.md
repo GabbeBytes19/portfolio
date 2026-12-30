@@ -1,6 +1,6 @@
-# gabbebytes19.github.io
+# Portfolio
 
-My portfolio, built with [Astro](https://astro.build). Every push to `main` is tested, built and published by GitHub Actions.
+My portfolio, built with [Astro](https://astro.build). Every push to `main` is tested, built and published by Vercel. Other branches get their own preview link.
 
 ```bash
 npm install

@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
+// Vercel sets this at build time: the custom domain if there is one, otherwise the .vercel.app address.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export default defineConfig({
-  // When a custom domain is added: change this and create public/CNAME.
-  site: 'https://gabbebytes19.github.io',
+  site: host ? `https://${host}` : 'http://localhost:4321',
   integrations: [mdx()],
 });
