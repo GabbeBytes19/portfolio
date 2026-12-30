@@ -17,7 +17,7 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
 ---
 <div class:list={['visual', entry.id]}>
   {entry.data.image ? (
-    <Image src={entry.data.image} alt={entry.data.imageAlt ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 900px) 92vw, 60vw" />
+    <Image src={entry.data.image} alt={entry.data.imageAlt ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 420px" />
   ) : entry.id === 'quant-platform' ? (
     <svg viewBox="0 0 800 500" role="img" aria-label="A wide curve for the usual climate and a narrower one after the forecast is added">
       <path class="wide" pathLength="1" d={curve(PRIOR)} />
@@ -33,7 +33,7 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
         return (
           <g>
             <rect class:list={['b', { neg: v < 0 }]} style={`--i:${i}`} x={x} y={v < 0 ? 340 : 340 - h} width="200" height={h} />
-            <text x={x + 100} y={v < 0 ? 340 + h / 2 + 12 : 340 - h + 44} class="v" text-anchor="middle">{v.toFixed(2).replace('-', '−')}</text>
+            <text x={x + 100} y={v < 0 ? 340 + h / 2 + 12 : 340 - h + 54} class="v" text-anchor="middle">{v.toFixed(2).replace('-', '−')}</text>
             <text x={x + 100} y={v < 0 ? 325 : 372} text-anchor="middle">{l}</text>
           </g>
         );
@@ -58,10 +58,10 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
   )}
 </div>
 <style>
-  .visual { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; background: #eef1ff; }
+  .visual { aspect-ratio: 16 / 10; overflow: hidden; background: #eef1ff; }
   .visual :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
   svg { display: block; width: 100%; height: 100%; }
-  text { font: 500 22px 'Schibsted Grotesk Variable', sans-serif; fill: var(--ink); }
+  text { font: 500 31px 'Schibsted Grotesk Variable', sans-serif; fill: var(--ink); }
   .quant-platform { background: var(--blue); }
   .quant-platform text { fill: #fff; }
   .wide { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 1; }
@@ -69,8 +69,7 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
 
   .b { fill: var(--blue); transform-origin: 0 340px; }
   .b.neg { fill: var(--ink); }
-  .v { font-size: 38px; font-weight: 700; fill: #fff; letter-spacing: -0.02em; }
-  @media (max-width: 560px) { text { font-size: 31px; } .v { font-size: 48px; } }
+  .v { font-size: 48px; font-weight: 700; fill: #fff; letter-spacing: -0.02em; }
   .t { fill: var(--soft); }
   line { stroke: var(--ink); stroke-width: 2; }
   .sq { fill: var(--pale); }

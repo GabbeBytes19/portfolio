@@ -23,7 +23,8 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8"
+    "@types/node": "^22.20.8",
+    "simple-icons": "^16.42.0"
   },
   "engines": {
     "node": "22.x"

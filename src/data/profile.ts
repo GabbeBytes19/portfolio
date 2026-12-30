@@ -1,7 +1,9 @@
 // Every personal fact on the site lives here. Edit this file to update the home page.
 export const profile = {
   name: 'Gabriel Engström',
+  headline: 'I test ideas with data.',
   lead: 'Financial mathematics student looking for a quant internship in summer 2027.',
+  status: 'Open to internships, summer 2027',
   about:
     'I study applied physics and electrical engineering at Linköping University, with a master’s profile in financial mathematics. I like taking messy data, building a model on it and testing honestly whether the idea holds up.',
   next: 'In the longer term I want to work as a researcher in systematic investing.',
@@ -10,6 +12,13 @@ export const profile = {
   github: 'https://github.com/GabbeBytes19',
   cv: '/cv/Gabriel_Engstrom_CV.pdf',
 };
+
+// [label, icon name in the simple-icons package]
+export const stack = [
+  ['Python', 'siPython'], ['pandas', 'siPandas'], ['Polars', 'siPolars'], ['SciPy', 'siScipy'], ['scikit-learn', 'siScikitlearn'],
+  ['C++', 'siCplusplus'], ['SQL', ''], ['R', 'siR'], ['MATLAB', ''], ['Julia', 'siJulia'],
+  ['TypeScript', 'siTypescript'], ['React', 'siReact'], ['Git', 'siGit'], ['Linux', 'siLinux'],
+];
 
 export const experience = [
   {
