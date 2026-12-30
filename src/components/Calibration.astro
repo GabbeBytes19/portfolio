@@ -11,13 +11,13 @@ const pc = (v: number) => `${(v * 100).toFixed(1)}%`;
   <p class="title">When the Bayesian model says 25%, it happens about 25% of the time</p>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={'Predicted against observed frequency: ' + pts.map(([a, b]) => `${pc(a)} predicted, ${pc(b)} observed`).join('; ')}>
     {ticks.map((t) => <>
-      <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} class="grid" />
+      <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} class="grid" stroke="#d9dcec" />
       <text x={L - 8} y={y(t) + 5} text-anchor="end">{t * 100}%</text>
       <text x={x(t)} y={H - B + 20} text-anchor="middle">{Math.round(t * 100)}%</text>
     </>)}
-    <line x1={x(0)} y1={y(0)} x2={x(M)} y2={y(M)} class="ideal" />
+    <line x1={x(0)} y1={y(0)} x2={x(M)} y2={y(M)} class="ideal" stroke="#8a90a8" stroke-dasharray="4 5" />
     <text x={x(0.4)} y={y(0.47)} text-anchor="end">Perfect calibration</text>
-    {pts.map(([a, b]) => <circle cx={x(a)} cy={y(b)} r="7"><title>{`Predicted ${pc(a)}, observed ${pc(b)}`}</title></circle>)}
+    {pts.map(([a, b]) => <circle cx={x(a)} cy={y(b)} r="7" fill="#1f3bff"><title>{`Predicted ${pc(a)}, observed ${pc(b)}`}</title></circle>)}
     <text x={W - R} y={H - 4} text-anchor="end">Predicted probability</text>
   </svg>
   <figcaption>Vertical axis: how often it happened. 1,221 days, all out of sample. The model is a little overconfident at 36%, where the event happened 30% of the time.</figcaption>

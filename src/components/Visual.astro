@@ -20,8 +20,8 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
     <Image src={entry.data.image} alt={entry.data.imageAlt ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 420px" />
   ) : entry.id === 'quant-platform' ? (
     <svg viewBox="0 0 800 500" role="img" aria-label="A wide curve for the usual climate and a narrower one after the forecast is added">
-      <path class="wide" pathLength="1" d={curve(PRIOR)} />
-      <path class="narrow" d={curve(posterior)} />
+      <path class="wide" fill="none" stroke="#1f3bff" pathLength="1" d={curve(PRIOR)} />
+      <path class="narrow" fill="#1f3bff" d={curve(posterior)} />
       <text x="262" y="262" text-anchor="end">Before</text>
       <text x="575" y="180">After</text>
     </svg>
@@ -42,13 +42,13 @@ const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 
     </svg>
   ) : entry.id === 'route-optimisation' ? (
     <svg viewBox="0 0 800 500" role="img" aria-label="A map of marked squares with 14 stops, joined by the shortest round trip">
-      {COURSE_MAP.marked.map((p) => { const [x, y] = at(p); return <rect class="sq" x={x + 1} y={y + 1} width="45" height="41" />; })}
-      <path class="tour" pathLength="1" d={`M${tour.map(([x, y]) => `${x + 47},${y + 43}`).join(' L')} Z`} />
+      {COURSE_MAP.marked.map((p) => { const [x, y] = at(p); return <rect class="sq" fill="#b9c4ff" x={x + 1} y={y + 1} width="45" height="41" />; })}
+      <path class="tour" fill="none" stroke="#1f3bff" pathLength="1" d={`M${tour.map(([x, y]) => `${x + 47},${y + 43}`).join(' L')} Z`} />
       {tour.map(([x, y], i) => <circle class="stop" cx={x + 47} cy={y + 43} r="10" style={`--i:${i}`} />)}
     </svg>
   ) : (
     <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of a small robot sweeping its surroundings with LiDAR">
-      {[90, 160, 230].map((r) => <circle class="ring" cx="400" cy="260" r={r} />)}
+      {[90, 160, 230].map((r) => <circle class="ring" fill="none" stroke="#8a90a8" cx="400" cy="260" r={r} />)}
       <g class="sweep"><path d="M400,260 L400,30 A230,230 0 0 1 562.6,97.4 Z" /></g>
       {hits.map(([x, y]) => <circle class="hit" cx={x} cy={y} r="7" style={`--a:${(((Math.atan2(x - 400, 260 - y) / Math.PI + 2) % 2) / 2).toFixed(3)}`} />)}
       <rect x="372" y="226" width="56" height="68" rx="10" class="bot" />

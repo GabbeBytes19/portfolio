@@ -33,9 +33,9 @@ const ROWS = 9, COLS = 12;
     const length = tripLength(trip), rowByRow = tripLength(stops);
     const mid = ([r, c]: Point) => `${c + 1.5},${r + 1.5}`;
     svg.innerHTML =
-      stops.map(([r, c]) => `<rect x="${c + 0.06}" y="${r + 0.06}" width="2.88" height="2.88" rx="0.2"/>`).join('') +
-      (trip.length > 1 ? `<path d="M${trip.map(mid).join(' L')} Z"/>` : '') +
-      stops.map(([r, c]) => `<circle cx="${c + 1.5}" cy="${r + 1.5}" r="0.24"/>`).join('');
+      stops.map(([r, c]) => `<rect x="${c + 0.06}" y="${r + 0.06}" width="2.88" height="2.88" rx="0.2" fill="none" stroke="#1f3bff" stroke-width="0.045"/>`).join('') +
+      (trip.length > 1 ? `<path d="M${trip.map(mid).join(' L')} Z" fill="none" stroke="#0a1230" stroke-width="0.1"/>` : '') +
+      stops.map(([r, c]) => `<circle cx="${c + 1.5}" cy="${r + 1.5}" r="0.24" fill="#1f3bff"/>`).join('');
     const extra = length ? Math.round((rowByRow / length - 1) * 100) : 0;
     put('main', !stops.length ? 'An empty map' : stops.length === 1 ? '1 stop' : `${stops.length} stops, ${length.toFixed(1)} squares to travel`);
     put('sub', !stops.length ? 'Mark a square to begin.' : stops.length === 1 ? 'It covers everything.' : extra ? `Row by row, the same stops would take ${extra}% longer.` : 'Row by row is already the shortest way.');
