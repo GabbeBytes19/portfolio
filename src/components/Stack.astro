@@ -8,12 +8,22 @@ const own: Record<string, { path: string; hex: string }> = {
 };
 const icon = (name: string, key: string) => own[name] ?? (si as unknown as Record<string, { path: string; hex: string }>)[key];
 ---
-<ul>
-  {stack.map(([name, key]) => { const i = icon(name, key); return (
-    <li>{i && <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill={`#${i.hex}`} d={i.path} /></svg>}{name}</li>
-  ); })}
-</ul>
+<div class="groups">
+  {stack.map((group) => (
+    <div>
+      <h3>{group.title}</h3>
+      <ul>
+        {group.items.map(([name, key]) => { const i = icon(name, key); return (
+          <li>{i && <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill={`#${i.hex}`} d={i.path} /></svg>}{name}</li>
+        ); })}
+      </ul>
+    </div>
+  ))}
+</div>
 <style>
+  .groups { display: grid; gap: 28px; }
+  h3 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+  ul { margin: 0; }
   ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   li { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 15px 0 12px; border-radius: 10px; background: #eef1ff; font-weight: 500; font-size: 1rem; }
 </style>

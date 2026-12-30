@@ -16,9 +16,12 @@ export const profile = {
 
 // [label, icon name in the simple-icons package]
 export const stack = [
-  ['Python', 'siPython'], ['pandas', 'siPandas'], ['Polars', 'siPolars'], ['SciPy', 'siScipy'], ['scikit-learn', 'siScikitlearn'],
-  ['C++', 'siCplusplus'], ['SQL', ''], ['R', 'siR'], ['MATLAB', ''], ['Julia', 'siJulia'],
-  ['TypeScript', 'siTypescript'], ['React', 'siReact'], ['Git', 'siGit'], ['Linux', 'siLinux'],
+  { title: 'Programming languages', items: [
+    ['Python', 'siPython'], ['C++', 'siCplusplus'], ['SQL', ''], ['R', 'siR'], ['MATLAB', ''], ['Julia', 'siJulia'], ['TypeScript', 'siTypescript'],
+  ] },
+  { title: 'Packages and tools', items: [
+    ['pandas', 'siPandas'], ['Polars', 'siPolars'], ['SciPy', 'siScipy'], ['scikit-learn', 'siScikitlearn'], ['React', 'siReact'], ['Git', 'siGit'], ['Linux', 'siLinux'],
+  ] },
 ];
 
 // link = [text, address], optional
