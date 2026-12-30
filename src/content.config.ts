@@ -11,6 +11,8 @@ const work = defineCollection({
       short: z.string(),
       line: z.string(),
       summary: z.string(),
+      // kind = the small label on the project card
+      kind: z.string().optional(),
       // main = full project on the home page, small = one line under "Smaller things"
       size: z.enum(['main', 'small']),
       order: z.number(),

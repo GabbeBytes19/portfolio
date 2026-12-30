@@ -24,6 +24,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
       <h1>Hey, I’m {profile.name.split(' ')[0]}.<br />{profile.headline}</h1>
       <p class="lead">{profile.lead}</p>
       <p class="actions"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></p>
+      <p class="links">{hasCv && <a href={profile.cv}>CV</a>}<a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></p>
     </div>
     <div class="model on-blue">
       <p><b>My temperature model</b><br />Move across it to change the forecast.</p>
@@ -47,6 +48,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
             <Tag {...(href ? { href } : {})} class="card">
               <Visual entry={w} />
               <div class="text">
+                {w.data.kind && <p class="kind">{w.data.kind}</p>}
                 <h3>{w.data.title}</h3>
                 <p>{w.data.line}</p>
                 <ul class="tags">{w.data.tools.split(', ').slice(0, 3).map((t) => <li>{t}</li>)}</ul>
@@ -87,6 +89,8 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
   h1 { font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 800; margin-top: 18px; }
   .lead { font-size: clamp(1.1875rem, 1.6vw, 1.4375rem); line-height: 1.45; color: var(--soft); max-width: 26em; margin-top: 22px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .links { display: flex; gap: 26px; margin-top: 18px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
   .model { display: flex; flex-direction: column; background: var(--blue); color: #fff; border-radius: 22px; padding: 24px 24px 0; aspect-ratio: 1 / 0.94; overflow: hidden; }
   .model p { line-height: 1.45; }
   .plot { flex: 1; min-height: 0; margin-top: 20px; }
@@ -101,6 +105,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
   a.card:hover { color: inherit; border-color: var(--blue); transform: translateY(-5px); }
   .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 22px 22px 20px; }
   .text p { color: var(--soft); line-height: 1.5; margin-top: 8px; }
+  .text p.kind { font-size: 0.9375rem; margin: 0 0 6px; }
   .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
   .tags li { background: #eef1ff; border-radius: 7px; padding: 3px 9px; font-size: 0.9375rem; }
   .more { margin-top: auto; padding-top: 18px; font-weight: 600; color: var(--blue); }
