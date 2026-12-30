@@ -6,13 +6,14 @@ import Base from '../layouts/Base.astro';
 import HeroBars from '../components/HeroBars.astro';
 import Stack from '../components/Stack.astro';
 import Visual from '../components/Visual.astro';
+import diving from '../assets/diving.jpg';
 import { profile, experience, education } from '../data/profile';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const main = work.filter((w) => w.data.size === 'main');
 const small = work.filter((w) => w.data.size === 'small');
 const hasCv = existsSync(`public${profile.cv}`);
-// Add src/assets/portrait.jpg (or .png/.webp) and it appears at the top and under "About me".
+// Add src/assets/portrait.jpg (or .png/.webp) and it appears at the top.
 const portrait = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{jpg,jpeg,png,webp}', { eager: true }))[0]?.default;
 const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', rows: education }];
 ---
@@ -70,6 +71,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
         <p>{profile.next}</p>
         <p>{profile.offwork}</p>
         {hasCv && <a class="btn" href={profile.cv}>Read my CV</a>}
+        <Image class="photo" src={diving} alt="Gabriel scuba diving, giving the OK sign" width={800} />
       </div>
       {lists.map(({ title, rows }, i) => (
         <div data-reveal style={`--d:${(i + 1) * 0.09}s`}>
@@ -84,7 +86,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
 </Base>
 <style>
   #home { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 5vw, 80px); align-items: center; padding-block: clamp(32px, 6vw, 88px) clamp(48px, 6vw, 88px); }
-  .face { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
+  .face { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
   .status { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
   .status::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #17a05d; }
   h1 { font-size: clamp(2.1rem, 4.5vw, 4rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 800; margin-top: 18px; }
@@ -123,6 +125,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
   .columns > div:first-child p { font-size: 1.1875rem; }
   .columns p + p { margin-top: 0.8em; }
   .columns .btn { margin-top: 28px; }
+  .photo { display: block; width: 100%; height: auto; margin-top: 32px; border-radius: 18px; }
   ol { list-style: none; padding: 0; margin-top: 26px; }
   ol li { position: relative; padding: 0 0 30px 26px; }
   ol li::before { content: ''; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
