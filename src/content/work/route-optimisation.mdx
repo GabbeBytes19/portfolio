@@ -7,7 +7,7 @@ kind: "Course project, 2025"
 size: main
 order: 3
 when: "Spring 2025"
-role: Course project, Linköping University
+role: Course project in a team of two, Linköping University
 tools: Julia, JuMP, HiGHS
 ---
 import RouteDemo from '../../components/RouteDemo.astro';
@@ -20,7 +20,7 @@ A microscope can only see a small part of a sample at a time. A drone sees only 
 
 ## What the model does
 
-The course supplied the maps, the mathematical formulation and a simple baseline. I implemented the optimisation models in Julia.
+The course supplied the maps, the mathematical formulation and a simple baseline. Together with a lab partner, I implemented the optimisation models in Julia.
 
 The first model picks the fewest stops that still cover every marked square. The second finds the shortest round trip between them. Solved directly, it tends to return several small loops instead of one route. So the program looks for loops, forbids one, and solves again until a single route is left.
 
