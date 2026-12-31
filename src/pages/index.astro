@@ -60,7 +60,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
         );
       })}
     </div>
-    <ul class="small" data-reveal>{small.map((w) => <li><a href={w.data.repo}>{w.data.title}</a><span>{w.data.line}</span></li>)}</ul>
+    <ul class="small" data-reveal>{small.map((w) => <li><a href={w.data.site ?? w.data.repo}>{w.data.title}</a><span>{w.data.line}</span></li>)}</ul>
   </section>
 
   <section id="about">

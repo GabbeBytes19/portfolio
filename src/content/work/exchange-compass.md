@@ -7,5 +7,6 @@ size: small
 order: 8
 tools: React, TypeScript, Supabase
 repo: https://github.com/GabbeBytes19/exchange-compass
+site: https://utbyteliu.com/
 page: false
 ---

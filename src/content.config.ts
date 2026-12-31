@@ -20,6 +20,7 @@ const work = defineCollection({
       tools: z.string(),
       role: z.string().optional(),
       repo: z.string().url().optional(),
+      site: z.string().url().optional(), // live site, linked instead of the repo in the short list
       image: image().optional(),
       imageAlt: z.string().optional(),
       // false = shown on the home page only, without a page of its own
