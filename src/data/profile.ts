@@ -60,7 +60,7 @@ export const education: Row[] = [
     when: 'Autumn 2026',
     title: 'NYCU, Taiwan',
     role: 'Exchange semester',
-    text: 'National Yang Ming Chiao Tung University. Replicated a published machine learning study on commodity futures.',
+    text: 'National Yang Ming Chiao Tung University. Courses: Stochastic Processes, Machine Learning & FinTech, Financial Management and Investment, Experimental Design.',
   },
   {
     when: '2022 – 2023',
