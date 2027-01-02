@@ -9,4 +9,6 @@ order: 6
 tools: Python, LiDAR, Raspberry Pi, C
 repo: https://github.com/GabbeBytes19/Autonomous-robot
 page: false
+image: ../../assets/autonomous-robot.jpg
+imageAlt: The robot on a grey floor, a small four-wheeled vehicle with a LiDAR on top and an arm with a row of lights to one side.
 ---
