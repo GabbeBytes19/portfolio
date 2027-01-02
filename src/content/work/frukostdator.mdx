@@ -16,14 +16,20 @@ imageAlt: The Frukostdatorn exhibit, a screen and barcode reader between shelves
 import { Image } from 'astro:assets';
 import FrukostDemo from '../../components/FrukostDemo.astro';
 import museum from '../../assets/frukostdatorn-museum.jpg';
+import miljo from '../../assets/miljodatorn.png';
 
 Frukostdator answers a question a ten-year-old might actually ask: how far could I run on this breakfast? A visitor enters their age, scans food with a barcode reader and gets the answer as a distance to a real place near Linköping. Sugar is shown as a stack of cubes against the recommended limit.
-
-Its sibling, Miljödator, uses the same foods to show greenhouse gases, land use and freshwater, compared with everyday things like driving or showering.
 
 <figure class="photo">
   <Image src={museum} alt="The Frukostdatorn exhibit in a red room, with a pink sign, a screen, a barcode reader and eighteen shelves with model breakfast foods." widths={[640, 1100, 1600]} sizes="(max-width: 900px) 92vw, 800px" />
   <figcaption>Frukostdatorn at Fenomenmagasinet. Visitors scan the food on the shelves.</figcaption>
+</figure>
+
+Its sibling, Miljödator, uses the same foods to show greenhouse gases, land use and freshwater, compared with everyday things like driving or showering.
+
+<figure class="photo">
+  <Image src={miljo} alt="Result screen from Miljödator with three ring charts: 0.58 kg of greenhouse gases, 0.98 square metres of land and 13 litres of freshwater, next to a red, angry planet." widths={[640, 1100, 1720, 2400]} sizes="(max-width: 900px) 92vw, 860px" />
+  <figcaption>Miljödatorn, in Swedish. Result for milk, an egg, cheese, rye bread and a banana.</figcaption>
 </figure>
 
 ## Try it
