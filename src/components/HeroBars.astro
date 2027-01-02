@@ -2,9 +2,15 @@
 // The model from the quant platform as moving bars: one bar per quarter degree, 24 to 35 °C.
 ---
 <div class="bars" aria-hidden="true"></div>
+<div class="slide">
+  <label for="hero-forecast">Tomorrow’s forecast <b></b></label>
+  <input id="hero-forecast" type="range" min="24" max="35" step="0.1" value="31" />
+</div>
 <script>
   import { between, topBucket, update } from '../lib/quant';
   const box = document.querySelector<HTMLElement>('.bars')!;
+  const slider = document.querySelector<HTMLInputElement>('#hero-forecast')!;
+  const reading = document.querySelector<HTMLElement>('.slide b')!;
   const LO = 24, HI = 35, STEP = 0.25, N = (HI - LO) / STEP;
   const bars = Array.from({ length: N }, () => box.appendChild(document.createElement('i')));
   const now = new Array(N).fill(0);
@@ -16,6 +22,8 @@
     last = t;
     // One sweep on load, then the bars rest until someone moves across them.
     if (intro > 0) { intro = Math.max(0, intro - dt / 2.6); forecast = 31 - 5 * Math.sin(intro * Math.PI * 2) * intro; }
+    slider.value = String(forecast);
+    reading.textContent = `${Number(slider.value).toFixed(1)} °C`;
     const { posterior } = update(forecast);
     const top = topBucket(posterior).from;
     const ease = still ? 1 : 1 - Math.exp(-dt * 9);
@@ -32,17 +40,24 @@
     if (moving) requestAnimationFrame(frame);
   }
   const go = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
-  document.querySelector('#home')!.addEventListener('pointermove', (e) => {
+  const follow = (e: PointerEvent) => {
     const r = box.getBoundingClientRect();
     intro = 0;
     // The posterior moves less than the forecast, so stretch the range to keep the peak near the pointer.
-    forecast = 29.7 + (((e as PointerEvent).clientX - r.left) / r.width - 0.5) * 15;
+    forecast = 29.7 + ((e.clientX - r.left) / r.width - 0.5) * 15;
     go();
-  });
+  };
+  // A mouse steers from anywhere in the section. A finger steers on the bars, so the rest of the page scrolls as usual.
+  document.querySelector<HTMLElement>('#home')!.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && e.target !== slider) follow(e); });
+  for (const type of ['pointerdown', 'pointermove'] as const) box.addEventListener(type, (e) => { if (e.pointerType !== 'mouse') { follow(e); forecast = Math.min(HI, Math.max(LO, forecast)); } });
+  slider.addEventListener('input', () => { intro = 0; forecast = Number(slider.value); go(); });
   go();
 </script>
 <style>
-  .bars { display: flex; align-items: flex-end; gap: clamp(2px, 0.4vw, 6px); height: 100%; }
+  .bars { display: flex; align-items: flex-end; gap: clamp(2px, 0.4vw, 6px); flex: 1; min-height: 0; touch-action: pan-y; }
   .bars :global(i) { flex: 1; height: 100%; background: #fff; opacity: 0.32; transform: scaleY(0.015); transform-origin: bottom; transition: opacity 0.25s; }
   .bars :global(i.top) { opacity: 1; }
+  .slide { display: none; padding: 16px 0 8px; }
+  label { display: flex; justify-content: space-between; }
+  @media (max-width: 800px), (pointer: coarse) { .slide { display: block; } }
 </style>
