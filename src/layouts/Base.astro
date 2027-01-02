@@ -80,9 +80,8 @@ const nav = [['home', 'Home'], ['projects', 'Projects'], ['about', 'About me'], 
   nav a:hover, nav a[aria-current] { background-size: 100% 2px; }
   @media (max-width: 560px) {
     header .wrap { height: 60px; }
-    header .gh, :global(.home) .name { display: none; }
-    :global(.home) nav { width: 100%; justify-content: space-between; }
-    :global(body:not(.home)) nav a:first-child { display: none; }
+    header .gh, header .name { display: none; }
+    nav { width: 100%; justify-content: space-between; }
     header { font-size: 0.9375rem; }
   }
 

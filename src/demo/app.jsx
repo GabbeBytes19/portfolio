@@ -186,55 +186,10 @@ function Confetti({active}){
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   RUNNING MAN
+   KALEIDO — the running chameleon, same frames and pace as in the museum version
 ═══════════════════════════════════════════════════════════════ */
-function RunnerSVG({speed}){
-  const s=`${speed}s`;
-  return(
-    <svg width="120" height="180" viewBox="0 0 120 180" style={{'--rs':s}}>
-      <g className="runner-body">
-        <ellipse cx="60" cy="174" rx="28" ry="6" fill="rgba(0,0,0,0.10)"/>
-        {/* Speed lines */}
-        <g className="speed-line">
-          <line x1="8" y1="88"  x2="26" y2="88"  stroke="#FCD34D" strokeWidth="3" strokeLinecap="round" opacity=".8"/>
-          <line x1="4" y1="100" x2="20" y2="100" stroke="#FCD34D" strokeWidth="2" strokeLinecap="round" opacity=".5"/>
-          <line x1="10" y1="76" x2="22" y2="76"  stroke="#FCD34D" strokeWidth="2" strokeLinecap="round" opacity=".4"/>
-        </g>
-        {/* Head */}
-        <circle cx="60" cy="28" r="22" fill="#FBBF24"/>
-        <circle cx="51" cy="23" r="4"  fill="#1C1917"/>
-        <circle cx="69" cy="23" r="4"  fill="#1C1917"/>
-        <circle cx="52" cy="21" r="1.8" fill="white"/>
-        <circle cx="70" cy="21" r="1.8" fill="white"/>
-        <path d="M50 33 Q60 41 70 33" stroke="#1C1917" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-        <circle cx="47" cy="31" r="5" fill="rgba(239,100,100,.22)"/>
-        <circle cx="73" cy="31" r="5" fill="rgba(239,100,100,.22)"/>
-        {/* Body */}
-        <ellipse cx="60" cy="83" rx="17" ry="25" fill="#3B82F6"/>
-        <rect x="44" y="79" width="32" height="6" rx="3" fill="rgba(255,255,255,.28)"/>
-        {/* Left arm */}
-        <g className="larm">
-          <line x1="38" y1="65" x2="13" y2="92" stroke="#FBBF24" strokeWidth="10" strokeLinecap="round"/>
-          <circle cx="11" cy="93" r="7" fill="#FBBF24"/>
-        </g>
-        {/* Right arm */}
-        <g className="rarm">
-          <line x1="82" y1="65" x2="107" y2="92" stroke="#FBBF24" strokeWidth="10" strokeLinecap="round"/>
-          <circle cx="109" cy="93" r="7" fill="#FBBF24"/>
-        </g>
-        {/* Left leg */}
-        <g className="lleg">
-          <line x1="48" y1="108" x2="29" y2="152" stroke="#F97316" strokeWidth="11" strokeLinecap="round"/>
-          <ellipse cx="23" cy="159" rx="13" ry="7" fill="#1C1917" transform="rotate(-15,23,159)"/>
-        </g>
-        {/* Right leg */}
-        <g className="rleg">
-          <line x1="72" y1="108" x2="91" y2="152" stroke="#F97316" strokeWidth="11" strokeLinecap="round"/>
-          <ellipse cx="97" cy="159" rx="13" ry="7" fill="#1C1917" transform="rotate(15,97,159)"/>
-        </g>
-      </g>
-    </svg>
-  );
+function Kaleido({speed}){
+  return <div className="kaleido" role="img" aria-label="Kameleonten Kaleido springer" style={{'--lap':`${(1.375*speed).toFixed(2)}s`}}/>;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -344,10 +299,10 @@ function RunnerCard({res,delay}){
   const msg=res.speed>=1?'Lugnt tempo 🐢':res.speed>=.5?'Bra fart! 🏃':'SUPERSNABB!! 🚀';
   return(
     <div className="bounce-in card" style={{background:'#EFF6FF',border:'4px solid #93C5FD',animationDelay:`${delay}ms`,alignItems:'center'}}>
-      <div className="card-title" style={{color:'#1E40AF'}}>🏃 Springgubbe</div>
+      <div className="card-title" style={{color:'#1E40AF'}}>🏃 Kaleido</div>
       <hr style={{width:'100%'}}/>
       <div style={{fontFamily:'Nunito',fontWeight:800,fontSize:'.95rem',color:'#2563EB'}}>{msg}</div>
-      <RunnerSVG speed={res.speed}/>
+      <Kaleido speed={res.speed}/>
     </div>
   );
 }

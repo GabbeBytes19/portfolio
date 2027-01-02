@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Fight of Corson</title>
+<style>
+  @font-face { font-family: corson1; src: url(roboto.woff2); }
+  @font-face { font-family: corson2; src: url(bangers.woff2); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a1230; color: #fff; font: 500 15px/1.2 corson1, system-ui, sans-serif; overflow: hidden; }
+  main { width: min(100vw, calc((100vh - 64px) * 1.8148)); margin: auto; }
+  .stage { position: relative; aspect-ratio: 1960 / 1080; background: #9fd8e0; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #start { position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%); font: 400 clamp(24px, 6vw, 46px)/1 corson2, sans-serif;
+    padding: .35em 1em .3em; border: 3px solid #000; border-radius: 14px; background: #ffa500; color: #000; cursor: pointer; }
+  #start:hover { background: #ffc04d; }
+  #start[hidden] { display: none; }
+  .keys { height: 64px; display: grid; grid-template-columns: 1fr 1fr 1.7fr 1.7fr; gap: 8px; padding: 8px; }
+  .keys button { border: 0; border-radius: 10px; background: #26305a; color: #fff; font: inherit; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .keys button.on, .keys button:active { background: #1f3bff; }
+  button:focus-visible { outline: 3px solid #b9c4ff; outline-offset: 2px; }
+  kbd { font: inherit; opacity: .7; margin-left: .5em; }
+  @media (hover: none), (max-width: 480px) { kbd { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="screen" role="img" aria-label="The Fight of Corson, a two-player artillery game"></canvas>
+    <button id="start" disabled>Loading</button>
+  </div>
+  <div class="keys">
+    <button data-hold="A Left" aria-label="Walk left">◀</button>
+    <button data-hold="D Right" aria-label="Walk right">▶</button>
+    <button data-tap="Q">Weapon<kbd>Q</kbd></button>
+    <button data-tap="Space">Aim and fire<kbd>Space</kbd></button>
+  </div>
+</main>
+<script src="corson.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

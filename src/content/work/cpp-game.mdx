@@ -1,0 +1,33 @@
+---
+title: The Fight of Corson
+short: C++ game
+line: "A two-player artillery game by a team of six, playable in the browser. I worked on the artillery."
+summary: A turn-based artillery game for two players, students against construction workers, written by a team of six. I worked on the projectiles, mainly the missile and the physics of the bouncing bomb.
+kind: "Course project, 2025"
+size: main
+order: 5
+when: Autumn 2025
+role: The artillery, in a team of six
+tools: C++17, SFML
+repo: https://github.com/GabbeBytes19/C-Plus-Plus-Game-Project
+image: ../../assets/game.png
+imageAlt: Gameplay with pixel characters on grey platforms in front of a city skyline. A bomb has just been thrown.
+---
+import CorsonGame from '../../components/CorsonGame.astro';
+
+<CorsonGame />
+
+## How to play
+
+Two players share one keyboard. Each side has two characters, and you win when both of your opponent's are out.
+
+- Walk with A and D if you are the student, or the left and right arrows if you are the builder. You can only walk a short way each turn.
+- Press Space to start aiming, again to lock the angle and a third time to lock the force and fire.
+- Press Q while you are aiming to change weapon.
+- Press Space once more in mid-air to make the missile dive or the drone drop its load.
+
+The buttons under the game do the same things on a phone.
+
+## Same code, new platform
+
+The game was written for the desktop in C++ with SFML. The version here is the same source code compiled to WebAssembly. Only the layer that draws the graphics and reads the keyboard is new. It runs without sound.

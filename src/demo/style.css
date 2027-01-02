@@ -47,40 +47,15 @@ body {
   100% { transform: translateY(105vh) rotate(600deg) scale(.5); opacity:0; }
 }
 
-/* ── Running man ── */
-@keyframes runnerBounce {
-  0%,100% { transform: translateY(0); }
-  50%     { transform: translateY(-9px); }
+/* ── Kaleido ── */
+.kaleido {
+  position: relative; width: 150px; height: 160px; margin: auto;
+  background: url(./kaleido.webp) 0 0 / 1400% 100%;
+  animation: kaleido var(--lap,.75s) steps(14) infinite;
 }
-@keyframes armForward {
-  0%,100% { transform: rotate(-32deg); }
-  50%     { transform: rotate( 32deg); }
-}
-@keyframes armBack {
-  0%,100% { transform: rotate( 32deg); }
-  50%     { transform: rotate(-32deg); }
-}
-@keyframes legForward {
-  0%,100% { transform: rotate(-28deg); }
-  50%     { transform: rotate( 36deg); }
-}
-@keyframes legBack {
-  0%,100% { transform: rotate( 36deg); }
-  50%     { transform: rotate(-28deg); }
-}
-
-.runner-body { animation: runnerBounce var(--rs,.5s) ease-in-out infinite; }
-.larm { animation: armForward var(--rs,.5s) ease-in-out infinite; transform-origin: 38px 65px; }
-.rarm { animation: armBack    var(--rs,.5s) ease-in-out infinite; transform-origin: 82px 65px; }
-.lleg { animation: legForward var(--rs,.5s) ease-in-out infinite; transform-origin: 48px 108px; }
-.rleg { animation: legBack    var(--rs,.5s) ease-in-out infinite; transform-origin: 72px 108px; }
-
-/* ── Speed lines ── */
-@keyframes speedLine {
-  from { transform: translateX(0); opacity:.6; }
-  to   { transform: translateX(-30px); opacity:0; }
-}
-.speed-line { animation: speedLine var(--rs,.5s) ease-out infinite; }
+.kaleido::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -6px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.1); }
+@keyframes kaleido { to { background-position-x: -2100px; } }
+@media (prefers-reduced-motion: reduce) { .kaleido { animation: none; } }
 
 /* ── Misc ── */
 button { cursor: pointer; transition: transform .12s, box-shadow .12s; }

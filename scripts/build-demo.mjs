@@ -9,6 +9,6 @@ await build({
   outfile: `${out}/app.js`,
   bundle: true, minify: true, target: 'es2020', legalComments: 'none',
   define: { 'process.env.NODE_ENV': '"production"' },
-  loader: { '.woff2': 'file' }, assetNames: '[name]',
+  loader: { '.woff2': 'file', '.webp': 'file' }, assetNames: '[name]',
 });
 await copyFile('src/demo/index.html', `${out}/index.html`);
