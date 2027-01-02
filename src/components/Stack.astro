@@ -1,9 +1,12 @@
 ---
-// Tools as small labels with their logos. SQL and MATLAB have no free logo, so they get simple drawings.
+// Tools as small labels with their logos. Those without a free logo get simple drawings.
 import * as si from 'simple-icons';
 import { stack } from '../data/profile';
 const own: Record<string, { path: string; hex: string }> = {
   SQL: { hex: '1f3bff', path: 'M12 2c5 0 9 1.6 9 3.6v12.8c0 2-4 3.6-9 3.6s-9-1.6-9-3.6V5.600C3 3.600 7 2 12 2Zm0 5.200c3.900 0 7-.9 7-1.600S15.900 4 12 4 5 4.900 5 5.600s3.100 1.600 7 1.600ZM5 8.200v3.600c0 .7 3.100 1.700 7 1.700s7-1 7-1.700V8.200c-1.700.8-4.200 1.200-7 1.200s-5.300-.4-7-1.200Zm0 6.200v3.800c0 .7 3.100 1.800 7 1.800s7-1.100 7-1.800v-3.800c-1.700.8-4.200 1.300-7 1.300s-5.300-.5-7-1.300Z' },
+  Matplotlib: { hex: '11557c', path: 'M3 3h2v16h16v2H3V3Zm5 9h3v5H8v-5Zm5-5h3v10h-3V7Zm5 3h3v7h-3v-7Z' },
+  Requests: { hex: '1f3bff', path: 'M14 4l6 5-6 5v-4H4V8h10V4ZM10 11v3h10v2H10v4l-6-4.500L10 11Z' },
+  Excel: { hex: '217346', path: 'M3 3h18v18H3V3Zm2 2v4h6V5H5Zm8 0v4h6V5h-6Zm-8 6v3h6v-3H5Zm8 0v3h6v-3h-6Zm-8 5v3h6v-3H5Zm8 0v3h6v-3h-6Z' },
   MATLAB: { hex: 'd95319', path: 'M1 14.500 7 11l5 3.500C14.500 11 15.500 3 17 3c2 0 3.500 10 6 14.500-2-1-3.500-1.500-5-.5-1.800 1.200-3 4-5.500 4-1.500 0-2.500-3.500-5-4.500Z' },
 };
 const icon = (name: string, key: string) => own[name] ?? (si as unknown as Record<string, { path: string; hex: string }>)[key];

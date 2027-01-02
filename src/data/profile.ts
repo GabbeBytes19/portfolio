@@ -20,7 +20,8 @@ export const stack = [
     ['Python', 'siPython'], ['C++', 'siCplusplus'], ['SQL', ''], ['R', 'siR'], ['MATLAB', ''], ['Julia', 'siJulia'], ['TypeScript', 'siTypescript'],
   ] },
   { title: 'Packages and tools', items: [
-    ['pandas', 'siPandas'], ['Polars', 'siPolars'], ['SciPy', 'siScipy'], ['scikit-learn', 'siScikitlearn'], ['React', 'siReact'], ['Git', 'siGit'], ['Linux', 'siLinux'],
+    ['NumPy', 'siNumpy'], ['pandas', 'siPandas'], ['Polars', 'siPolars'], ['SciPy', 'siScipy'], ['scikit-learn', 'siScikitlearn'], ['Matplotlib', ''], ['Requests', ''], ['pytest', 'siPytest'], ['Jupyter Notebook', 'siJupyter'],
+    ['React', 'siReact'], ['Git', 'siGit'], ['Bash', 'siGnubash'], ['Linux', 'siLinux'], ['Excel', ''],
   ] },
 ];
 
