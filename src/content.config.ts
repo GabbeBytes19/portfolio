@@ -15,6 +15,7 @@ const work = defineCollection({
       kind: z.string().optional(),
       // main = full project on the home page, small = one line under "Smaller things"
       size: z.enum(['main', 'small']),
+      // order on the home page: the quant projects first, then the newest first
       order: z.number(),
       when: z.string().optional(),
       tools: z.string(),

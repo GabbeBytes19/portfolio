@@ -60,7 +60,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
         );
       })}
     </div>
-    <ul class="small" data-reveal>{small.map((w) => <li><a href={w.data.site ?? w.data.repo}>{w.data.title}</a><span>{w.data.line}</span></li>)}</ul>
+    <ul class="small" data-reveal>{small.map((w) => <li><a href={w.data.site ?? w.data.repo}>{w.data.title}</a><span>{w.data.line}</span><span>{w.data.when}</span></li>)}</ul>
   </section>
 
   <section id="about">
@@ -116,7 +116,7 @@ const lists = [{ title: 'Experience', rows: experience }, { title: 'Studies', ro
   .more::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 9px; border: solid; border-width: 2px 2px 0 0; transform: rotate(45deg); transition: translate 0.25s; }
   a.card:hover .more::after { translate: 5px 0; }
   .small { list-style: none; padding: 0; margin-top: 40px; }
-  .small li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+  .small li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 4px 24px; padding-block: 16px; border-top: 1px solid var(--line); }
   .small a { font-weight: 600; }
   .small span { color: var(--soft); }
 
