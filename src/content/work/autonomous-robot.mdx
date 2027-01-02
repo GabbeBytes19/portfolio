@@ -1,0 +1,30 @@
+---
+title: An autonomous agricultural robot
+short: Autonomous robot
+line: "A farm robot that drives itself, built by a group of six. I worked on planning a route that fertilises as much of the field as possible, and on detecting obstacles with LiDAR."
+summary: My bachelor thesis, spring 2026, in a group of six. The robot gets its position from cameras in the ceiling, plans a route over the field and steers around obstacles it sees with LiDAR. I worked on planning a route that fertilises as much of the field as possible, and on detecting obstacles with LiDAR.
+kind: "Bachelor thesis, 2026"
+size: main
+order: 6
+tools: Python, LiDAR, Raspberry Pi, C
+repo: https://github.com/GabbeBytes19/Autonomous-robot
+when: Spring 2026
+role: Bachelor thesis, in a group of six
+---
+import { Image } from 'astro:assets';
+import robot from '../../assets/autonomous-robot.jpg';
+
+The field is a room with cameras in the ceiling, which tell the robot where it is and which way it is facing. It first drives one lap around the edge, then goes back and forth in parallel passes until the field is covered.
+
+<figure class="photo">
+  <Image src={robot} alt="The robot on a grey floor: a small four-wheeled vehicle with a LiDAR on top and an arm with a row of lights to one side." widths={[640, 1100]} sizes="(max-width: 900px) 92vw, 860px" />
+  <figcaption>The LiDAR sits on top. The arm with lights stands in for the fertiliser.</figcaption>
+</figure>
+
+## Steering around obstacles
+
+The LiDAR looks for obstacles ahead. When something blocks the route, the blocked part is replaced with a half circle around it, and the robot then carries on along its original route.
+
+## Not fertilising twice
+
+The arm has three sections that switch on and off separately, so the robot can avoid fertilising the same spot twice.

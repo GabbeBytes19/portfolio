@@ -39,7 +39,7 @@ export const experience: Row[] = [
     when: '2026 – now',
     title: 'Unitalent',
     role: 'Software consultant, part-time',
-    text: 'Client projects alongside my studies, including two interactive exhibits and an aircraft engine sound for the science museum Fenomenmagasinet. The work ranges from web interfaces to Raspberry Pi and microcontrollers.',
+    text: 'Client projects alongside my studies, including two interactive exhibits and an aircraft engine sound for the science museum Fenomenmagasinet. The work ranges from web interfaces to NUC mini computers and microcontrollers.',
     link: ['See the museum exhibits', '/work/frukostdator/'],
   },
   {

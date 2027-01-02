@@ -10,13 +10,15 @@ when: "2026"
 role: Consultant at Unitalent, in a team of two
 tools: Python, PyQt5, React
 repo: https://github.com/GabbeBytes19/Frukostdator
-image: ../../assets/frukostdatorn-card.jpg
-imageAlt: The Frukostdatorn exhibit, a screen and barcode reader between shelves of model breakfast foods.
+image: ../../assets/frukostdator.png
+imageAlt: Result screen from Frukostdator with energy, running distance, sugar, fat and protein for a breakfast.
 ---
 import { Image } from 'astro:assets';
 import FrukostDemo from '../../components/FrukostDemo.astro';
 import museum from '../../assets/frukostdatorn-museum.jpg';
-import miljo from '../../assets/miljodatorn.jpg';
+import miljo from '../../assets/miljodatorn-museum.jpg';
+import ageScreen from '../../assets/frukostdatorn-skarm.jpg';
+import kiloScreen from '../../assets/miljodatorn-skarm.jpg';
 
 Frukostdator answers a question a ten-year-old might actually ask: how far could I run on this breakfast? A visitor enters their age, scans food with a barcode reader and gets the answer as a distance to a real place near Linköping. Sugar is shown as a stack of cubes against the recommended limit.
 
@@ -28,8 +30,8 @@ Frukostdator answers a question a ten-year-old might actually ask: how far could
 Its sibling, Miljödator, uses the same foods to show greenhouse gases, land use and freshwater, compared with everyday things like driving or showering.
 
 <figure class="photo">
-  <Image src={miljo} alt="The Miljödatorn exhibit: a screen with bar charts of greenhouse gases, land use and freshwater per kilogram of food, above a barcode reader." widths={[640, 1100, 1720]} sizes="(max-width: 900px) 92vw, 860px" />
-  <figcaption>Miljödatorn at the museum, comparing the impact of different foods per kilogram.</figcaption>
+  <Image src={miljo} alt="The Miljödatorn exhibit, with a green sign, a screen showing three ring charts, a barcode reader and eighteen shelves with model foods." widths={[640, 1100, 1720]} sizes="(max-width: 900px) 92vw, 860px" />
+  <figcaption>Miljödatorn, with the result for all eighteen foods on the screen.</figcaption>
 </figure>
 
 ## Try it
@@ -40,6 +42,12 @@ This is the browser version, in Swedish. The museum uses a barcode reader. Here 
 
 ## Built to be left alone
 
-Both exhibits run in full screen on small computers in the museum, so they have to look after themselves. A barcode reader behaves like a keyboard, which keeps the hardware simple, and the screen resets on its own when a visitor walks away. The graphics in the museum version are drawn directly in code, without a chart library.
+Both exhibits run in full screen on NUC mini computers in the museum, so they have to look after themselves. A barcode reader behaves like a keyboard, which keeps the hardware simple, and the screen resets on its own when a visitor walks away. The graphics in the museum version are drawn directly in code, without a chart library.
+
+<figure class="photo pair">
+  <Image src={ageScreen} alt="Screen asking how old you are, with the digits zero to nine and a code to scan under each." widths={[420, 840]} sizes="(max-width: 640px) 92vw, 420px" />
+  <Image src={kiloScreen} alt="Screen with bar charts of greenhouse gases, land use and freshwater per kilogram of food." widths={[420, 840]} sizes="(max-width: 640px) 92vw, 420px" />
+  <figcaption>Entering an age on Frukostdatorn, and comparing foods per kilogram on Miljödatorn. Every choice is made by scanning.</figcaption>
+</figure>
 
 The nutrition data comes from the Swedish national food database and the climate data from SAFAD at the Swedish University of Agricultural Sciences.

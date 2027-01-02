@@ -13,6 +13,7 @@ const sharpe = [{ v: 2.07, l: 'Published' }, { v: 0.77, l: 'My replication' }, {
 // Row r, column c of the course map, scaled to fill the picture.
 const at = ([r, c]: number[]) => [116 + (c - 3) * 47, 14 + r * 43];
 const tour = shortest(COURSE_MAP.stops).map(at);
+const hits = [[250, 130], [285, 112], [322, 104], [560, 150], [590, 178], [606, 212], [200, 330], [222, 362], [540, 380], [505, 400], [470, 412]];
 ---
 <div class:list={['visual', entry.id]}>
   {entry.data.image ? (
@@ -45,7 +46,16 @@ const tour = shortest(COURSE_MAP.stops).map(at);
       <path class="tour" fill="none" stroke="#1f3bff" pathLength="1" d={`M${tour.map(([x, y]) => `${x + 47},${y + 43}`).join(' L')} Z`} />
       {tour.map(([x, y], i) => <circle class="stop" cx={x + 47} cy={y + 43} r="10" style={`--i:${i}`} />)}
     </svg>
-  ) : null}
+  ) : (
+    <svg viewBox="0 0 800 500" role="img" aria-label="Drawing of a small robot sweeping its surroundings with LiDAR">
+      {[90, 160, 230].map((r) => <circle class="ring" fill="none" stroke="#8a90a8" cx="400" cy="260" r={r} />)}
+      <g class="sweep"><path d="M400,260 L400,30 A230,230 0 0 1 562.6,97.4 Z" /></g>
+      {hits.map(([x, y]) => <circle class="hit" cx={x} cy={y} r="7" style={`--a:${(((Math.atan2(x - 400, 260 - y) / Math.PI + 2) % 2) / 2).toFixed(3)}`} />)}
+      <rect x="372" y="226" width="56" height="68" rx="10" class="bot" />
+      <path d="M362,234v18M362,268v18M438,234v18M438,268v18" class="wheel" />
+      <circle cx="400" cy="246" r="9" class="eye" />
+    </svg>
+  )}
 </div>
 <style>
   .visual { aspect-ratio: 16 / 10; overflow: hidden; background: #eef1ff; }
@@ -65,6 +75,11 @@ const tour = shortest(COURSE_MAP.stops).map(at);
   .sq { fill: var(--pale); }
   .tour { fill: none; stroke: var(--blue); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 1; }
   .stop { fill: var(--ink); stroke: #eef1ff; stroke-width: 3; }
+  .autonomous-robot { background: var(--ink); }
+  .ring { fill: none; stroke: #fff; stroke-opacity: 0.16; stroke-width: 1.5; }
+  .sweep { fill: var(--blue); fill-opacity: 0.55; transform-origin: 400px 260px; }
+  .hit { fill: #fff; }
+  .bot { fill: #fff; } .wheel { stroke: #fff; stroke-width: 9; stroke-linecap: round; } .eye { fill: var(--blue); }
 
   @media (prefers-reduced-motion: no-preference) {
     :global(.js [data-reveal]) .wide { stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s 0.3s ease-in-out; }
@@ -77,6 +92,11 @@ const tour = shortest(COURSE_MAP.stops).map(at);
     :global(.js [data-reveal].in) .v { opacity: 1; }
     :global(.js [data-reveal]) .tour { stroke-dashoffset: 1; transition: stroke-dashoffset 2s 0.5s ease-in-out; }
     :global(.js [data-reveal].in) .tour { stroke-dashoffset: 0; }
+    /* Three turns, then it rests. */
+    :global(.js [data-reveal].in) .sweep { animation: turn 3s 0.4s linear 3; }
+    :global(.js [data-reveal].in) .hit { animation: ping 3s calc(0.4s + var(--a) * 3s) ease-out 3 both; }
     a:hover .visual :global(img) { transform: scale(1.03); }
   }
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes ping { from { opacity: 1; } 90% { opacity: 0.35; } to { opacity: 1; } }
 </style>
