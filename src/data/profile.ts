@@ -67,6 +67,6 @@ export const education: Row[] = [
     when: '2022 – 2023',
     title: 'Luleå University of Technology',
     role: 'Industrial engineering and management, first year',
-    text: 'Switched to applied physics in Linköping for the love of mathematics. Member of Luleå Capital Management, the student investment society. Wrote its newsletter and led weekly market meetings.',
+    text: 'Dropped out and switched to applied physics in Linköping for the love of mathematics. Member of Luleå Capital Management, the student investment society. Wrote its newsletter and led weekly market meetings.',
   },
 ];

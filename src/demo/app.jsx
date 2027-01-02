@@ -519,7 +519,7 @@ function App(){
       <Confetti active={confetti}/>
 
       {/* ── HEADER ── */}
-      <div style={{background:'white',borderBottom:'4px solid #FCD34D',padding:'12px 24px',
+      <div style={{background:'white',borderBottom:'4px solid #FCD34D',padding:'12px clamp(14px,4vw,24px)',flexWrap:'wrap',gap:'6px 16px',
         display:'flex',alignItems:'center',justifyContent:'space-between',boxShadow:'0 2px 8px rgba(0,0,0,.06)'}}>
         <div style={{fontFamily:'Fredoka,cursive',fontSize:'1.9rem',color:'#B45309'}}>
           🍳 Frukostdatorn
@@ -554,7 +554,7 @@ function App(){
       )}
 
       {/* ── CONTENT ── */}
-      <div style={{flex:1,padding:'32px 24px',maxWidth:1100,margin:'0 auto',width:'100%'}}>
+      <div style={{flex:1,padding:'32px clamp(14px,4vw,24px)',maxWidth:1100,margin:'0 auto',width:'100%'}}>
 
         {/* GENDER */}
         {stage==='gender'&&(
@@ -563,7 +563,7 @@ function App(){
               <div style={{fontFamily:'Fredoka,cursive',fontSize:'3.2rem',color:'#1C1917'}}>Hej! 👋</div>
               <div style={{fontFamily:'Nunito',fontSize:'1.15rem',color:'#78716C',marginTop:4}}>Vem är du?</div>
             </div>
-            <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:16,width:'100%',maxWidth:520}}>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:'clamp(8px,3vw,16px)',width:'100%',maxWidth:520}}>
               {[
                 {g:'man',    e:'🧒',l:'Pojke', bg:'#DBEAFE',br:'#93C5FD',tc:'#1E40AF'},
                 {g:'kvinna', e:'👧',l:'Flicka',bg:'#FCE7F3',br:'#F9A8D4',tc:'#9D174D'},
@@ -574,7 +574,7 @@ function App(){
                     display:'flex',flexDirection:'column',alignItems:'center',gap:12,
                     fontFamily:'Fredoka,cursive',fontSize:'1.45rem',color:tc,
                     transition:'transform .15s, box-shadow .15s',boxShadow:'0 4px 12px rgba(0,0,0,.08)'}}>
-                  <span style={{fontSize:'3.8rem'}}>{e}</span>
+                  <span style={{fontSize:'clamp(2.4rem,13vw,3.8rem)'}}>{e}</span>
                   {l}
                 </button>
               ))}
@@ -593,21 +593,21 @@ function App(){
             <div style={{fontFamily:'Fredoka,cursive',fontSize:'3rem',color:'#1C1917',textAlign:'center'}}>
               Hur gammal är du? 🎂
             </div>
-            <div style={{display:'flex',alignItems:'center',gap:20}}>
+            <div style={{display:'flex',alignItems:'center',gap:'clamp(8px,4vw,20px)'}}>
               <button onClick={()=>{const n=Math.max(1,age-1);setAge(n);setAgeInput(String(n));}}
-                style={{width:60,height:60,borderRadius:'50%',background:'#FFE4E6',border:'3px solid #FDA4AF',
+                style={{width:60,height:60,flexShrink:0,borderRadius:'50%',background:'#FFE4E6',border:'3px solid #FDA4AF',
                   fontFamily:'Fredoka,cursive',fontSize:'2rem',color:'#BE123C',boxShadow:'0 3px 10px rgba(0,0,0,.1)'}}>
                 −
               </button>
               <input type="number" aria-label="Ålder" value={ageInput}
                 onChange={e=>{setAgeInput(e.target.value);const n=parseInt(e.target.value,10);if(!isNaN(n))setAge(n);}}
                 onKeyDown={e=>e.key==='Enter'&&confirmAge()}
-                style={{width:140,height:140,textAlign:'center',fontFamily:'Fredoka,cursive',fontSize:'4.5rem',
+                style={{width:'min(140px,44vw)',height:140,textAlign:'center',fontFamily:'Fredoka,cursive',fontSize:'4.5rem',
                   color:'#1C1917',background:'white',border:'4px solid #FCD34D',borderRadius:28,
                   boxShadow:'0 6px 20px rgba(0,0,0,.1)'}}
               />
               <button onClick={()=>{const n=Math.min(120,age+1);setAge(n);setAgeInput(String(n));}}
-                style={{width:60,height:60,borderRadius:'50%',background:'#DCFCE7',border:'3px solid #86EFAC',
+                style={{width:60,height:60,flexShrink:0,borderRadius:'50%',background:'#DCFCE7',border:'3px solid #86EFAC',
                   fontFamily:'Fredoka,cursive',fontSize:'2rem',color:'#15803D',boxShadow:'0 3px 10px rgba(0,0,0,.1)'}}>
                 +
               </button>
