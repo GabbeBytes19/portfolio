@@ -26,7 +26,8 @@ export const stack = [
 ];
 
 // link = [text, address], optional
-type Row = { when: string; title: string; role: string; text: string; link?: [string, string] };
+// full = a long name that is kept on one line
+type Row = { when: string; title: string; role: string; full?: string; text: string; link?: [string, string] };
 
 export const experience: Row[] = [
   {
@@ -55,13 +56,14 @@ export const education: Row[] = [
     when: '2023 – 2028',
     title: 'Linköping University',
     role: 'M.Sc. Applied Physics and Electrical Engineering',
-    text: 'Master’s profile in financial mathematics. Expected graduation 2028. Member of LiU AI Society.',
+    text: 'Master’s profile in financial mathematics.\nExpected graduation 2028.\nMember of LiU AI Society.',
   },
   {
     when: 'Autumn 2026',
     title: 'NYCU, Taiwan',
     role: 'Exchange semester',
-    text: 'National Yang Ming Chiao Tung University.\nCourses:\nStochastic Processes\nMachine Learning & FinTech\nFinancial Management and Investment\nExperimental Design',
+    full: 'National Yang Ming Chiao Tung University',
+    text: 'Courses:\nStochastic Processes\nMachine Learning & FinTech\nFinancial Management and Investment\nExperimental Design',
   },
   {
     when: '2022 – 2023',
