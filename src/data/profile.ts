@@ -61,12 +61,12 @@ export const education: Row[] = [
     when: 'Autumn 2026',
     title: 'NYCU, Taiwan',
     role: 'Exchange semester',
-    text: 'National Yang Ming Chiao Tung University. Courses: Stochastic Processes, Machine Learning & FinTech, Financial Management and Investment, Experimental Design.',
+    text: 'National Yang Ming Chiao Tung University.\nCourses:\nStochastic Processes\nMachine Learning & FinTech\nFinancial Management and Investment\nExperimental Design',
   },
   {
     when: '2022 – 2023',
     title: 'Luleå University of Technology',
     role: 'Industrial engineering and management, first year',
-    text: 'Member of Luleå Capital Management, the student investment society. Wrote its newsletter and led weekly market meetings.',
+    text: 'I love mathematics and wanted a degree with more of it, so I switched to Linköping. Member of Luleå Capital Management, the student investment society. Wrote its newsletter and led weekly market meetings.',
   },
 ];
