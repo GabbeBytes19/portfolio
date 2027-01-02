@@ -1,26 +1,28 @@
 ---
-// The route Reglering/cpp.py makes for the field in Reglering/bana.json (6 by 3 m, lengths in mm).
-const flip = (p: number[][]) => p.map(([x, y]) => `${x + 3000},${-y}`).join(' L');
-const lap = flip([[2750, -250], [2750, -2750], [-2750, -2750], [-2750, -250], [2750, -250]]);
-const passes = flip([[-2250, -750], [2250, -750], [2250, -1200], [-2250, -1200], [-2250, -1650], [2250, -1650], [2250, -2100], [-2250, -2100]]);
+// The round field from the group's control screen, and the route Reglering/cpp.py makes for it (lengths in mm).
+const field = [[4177,0],[3852,1556],[3042,2938],[2140,3616],[1095,4000],[0,4162],[-717,4066],[-1800,3691],[-2551,3265],[-3297,2576],[-3860,1718],[-4255,0],[-3230,-2347],[-2485,-3181],[-1657,-3722],[-855,-4021],[0,-4181],[969,-3888],[1848,-3476],[2804,-2904],[3506,-2024],[3895,-1117],[4177,0]];
+const lap = [[3920,5],[3657,-1037],[3290,-1894],[2637,-2713],[1730,-3255],[879,-3654],[-14,-3924],[-788,-3779],[-1544,-3497],[-2321,-2990],[-3017,-2210],[-3993,24],[-3626,1618],[-3105,2413],[-2403,3062],[-1697,3462],[-659,3822],[-2,3910],[1033,3756],[2019,3394],[2852,2768],[3616,1465],[3920,5]];
+const passes = [[-1578,2955],[1765,2955],[2370,2505],[-2269,2505],[-2742,2055],[2690,2055],[2954,1605],[-3037,1605],[-3220,1155],[3170,1155],[3264,705],[-3323,705],[-3427,255],[3358,255],[3354,-195],[-3351,-195],[-3155,-645],[3241,-645],[3088,-1095],[-2958,-1095],[-2762,-1545],[2895,-1545],[2569,-1995],[-2538,-1995],[-2136,-2445],[2110,-2445],[1320,-2895],[-1551,-2895],[-388,-3345],[172,-3345]];
+const line = (p: number[][]) => p.map(([x, y]) => `${x},${-y}`).join(' L');
 ---
 <figure>
-  <svg viewBox="-20 -20 6040 3040" role="img" aria-label="A rectangular field seen from above. The route goes one lap along the edge and then back and forth in four parallel passes.">
-    <rect width="6000" height="3000" rx="60" fill="#eef1ff" />
-    <path class="lap" d={`M${lap}`} />
-    <path class="move" d={`M${flip([[2750, -250], [-2250, -750]])}`} />
-    <path class="passes" d={`M${passes}`} />
-    <circle class="bot" r="95" style={`offset-path: path('M${lap} L${passes}')`} />
+  <svg viewBox="-6900 -4600 13800 9200" role="img" aria-label="A round field seen from above. The route goes one big lap along the edge and then back and forth in straight parallel passes.">
+    <path class="field" d={`M${line(field)} Z`} />
+    <path class="lap" d={`M${line(lap)}`} />
+    <path class="move" d={`M${line([lap.at(-1)!, passes[0]])}`} />
+    <path class="passes" d={`M${line(passes)}`} />
+    <circle class="bot" r="150" style={`offset-path: path('M${line(lap)} L${line(passes)}')`} />
   </svg>
-  <figcaption><span class="key a"></span>First a lap along the edge<span class="key b"></span>Then parallel passes. This is the route our planner makes for a field of 6 by 3 metres.</figcaption>
+  <figcaption><span class="key a"></span>First one big lap along the edge<span class="key b"></span>Then straight, parallel passes. Drawn with our own route planner.</figcaption>
 </figure>
 <style>
-  svg { display: block; width: 100%; height: auto; }
-  path { fill: none; stroke-width: 42; stroke-linejoin: round; stroke-linecap: round; }
+  svg { display: block; width: 100%; height: auto; background: #eef1ff; border-radius: 18px; }
+  .field { fill: #fff; stroke: none; }
+  path { fill: none; stroke-width: 62; stroke-linejoin: round; stroke-linecap: round; }
   .lap { stroke: var(--ink); }
   .passes { stroke: var(--blue); }
-  .move { stroke: var(--grey); stroke-width: 20; stroke-dasharray: 70 90; }
-  .bot { fill: #fff; stroke: var(--ink); stroke-width: 42; animation: drive 22s linear infinite; }
+  .move { stroke: var(--grey); stroke-width: 34; stroke-dasharray: 110 150; }
+  .bot { fill: #fff; stroke: var(--ink); stroke-width: 62; animation: drive 45s linear infinite; }
   @keyframes drive { to { offset-distance: 100%; } }
   @media (prefers-reduced-motion: reduce) { .bot { animation: none; } }
   figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--soft); }
