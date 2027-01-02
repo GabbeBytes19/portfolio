@@ -32,7 +32,7 @@ export const experience: Row[] = [
   {
     when: 'Summer 2026',
     title: 'Qualcomm',
-    role: 'Software engineering intern',
+    role: 'Interim intern, software engineering',
     text: 'Extended an in-house tool that generates ground-truth data, used to train the team’s machine learning models for road-object detection. Worked in a two-person team with Python, React and TypeScript. Several of the features became part of the users’ daily work.',
   },
   {
