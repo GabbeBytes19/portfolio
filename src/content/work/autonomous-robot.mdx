@@ -6,7 +6,7 @@ summary: My bachelor thesis, spring 2026, in a group of six. The robot gets its 
 kind: "Bachelor thesis, 2026"
 size: main
 order: 6
-tools: Python, LiDAR, Raspberry Pi, C
+tools: Python, LiDAR, Qualisys motion capture, Raspberry Pi, C
 repo: https://github.com/GabbeBytes19/Autonomous-robot
 when: Spring 2026
 role: Bachelor thesis, in a group of six
@@ -19,8 +19,20 @@ Cameras in the ceiling tell the robot where it is and which way it is facing. A 
 
 <figure class="photo">
   <Image src={robot} alt="The robot on a grey floor: a small four-wheeled vehicle with a LiDAR on top and an arm with a row of lights to one side." widths={[640, 1100]} sizes="(max-width: 900px) 92vw, 860px" />
-  <figcaption>The LiDAR sits on top. The arm with lights stands in for the fertiliser. Photo: Melker Hedrén.</figcaption>
+  <figcaption>The LiDAR sits on top, and the grey balls are what the cameras follow. The arm with lights stands in for the fertiliser. Photo: Melker Hedrén.</figcaption>
 </figure>
+
+## Knowing where it is
+
+The position comes from Qualisys, a motion capture system. Cameras in the ceiling follow the grey balls on the robot and work out where it is and how it is turned. The robot gets this over Wi-Fi the whole time it drives, and uses it for three things:
+
+- **Steering:** to see where it is compared with the route.
+- **Lights:** to know which ground the arm is over, and if it is already done.
+- **Obstacles:** the LiDAR only sees how far away something is and in which direction. With the robot's own position, that becomes a place on the field.
+
+Getting the direction right was one of the hardest parts. The system describes how the robot is turned with a rotation matrix, and it took us many tests to read the heading from it correctly.
+
+We also tried wheel sensors and a gyro, but they were too unreliable, so the finished robot steers on the cameras.
 
 ## Choosing the method
 
