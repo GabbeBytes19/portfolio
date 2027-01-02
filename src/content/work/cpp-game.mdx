@@ -28,6 +28,14 @@ Two players share one keyboard. Each side has two characters, and you win when b
 
 The buttons under the game do the same things on a phone.
 
+## How it is built
+
+- **Weapons.** All four weapons share a base class that handles aiming, force and ammunition, and each one adds its own way of flying. The bomb follows gravity and loses speed every time it bounces. The missile flies straight until the player makes it dive. The drone drops three smaller missiles.
+- **Data.** Damage, ammunition, speed and the shape of the ground are read from text files when the game starts. A weapon or a map can be changed without compiling the game again. Results are saved to a high score file.
+- **Screens.** The menu, the match and the pause screen lie on a stack, and only the top one runs. When you unpause, the match carries on where it was.
+
+My part was the artillery.
+
 ## Same code, new platform
 
 The game was written for the desktop in C++ with SFML. The version here is the same source code compiled to WebAssembly. Only the layer that draws the graphics and reads the keyboard is new. It runs without sound.

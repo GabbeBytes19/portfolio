@@ -1,32 +1,135 @@
 ---
-// The round field from the group's control screen, and the route Reglering/cpp.py makes for it (lengths in mm).
-const field = [[4177,0],[3852,1556],[3042,2938],[2140,3616],[1095,4000],[0,4162],[-717,4066],[-1800,3691],[-2551,3265],[-3297,2576],[-3860,1718],[-4255,0],[-3230,-2347],[-2485,-3181],[-1657,-3722],[-855,-4021],[0,-4181],[969,-3888],[1848,-3476],[2804,-2904],[3506,-2024],[3895,-1117],[4177,0]];
-const lap = [[3920,5],[3657,-1037],[3290,-1894],[2637,-2713],[1730,-3255],[879,-3654],[-14,-3924],[-788,-3779],[-1544,-3497],[-2321,-2990],[-3017,-2210],[-3993,24],[-3626,1618],[-3105,2413],[-2403,3062],[-1697,3462],[-659,3822],[-2,3910],[1033,3756],[2019,3394],[2852,2768],[3616,1465],[3920,5]];
-const passes = [[-1578,2955],[1765,2955],[2370,2505],[-2269,2505],[-2742,2055],[2690,2055],[2954,1605],[-3037,1605],[-3220,1155],[3170,1155],[3264,705],[-3323,705],[-3427,255],[3358,255],[3354,-195],[-3351,-195],[-3155,-645],[3241,-645],[3088,-1095],[-2958,-1095],[-2762,-1545],[2895,-1545],[2569,-1995],[-2538,-1995],[-2136,-2445],[2110,-2445],[1320,-2895],[-1551,-2895],[-388,-3345],[172,-3345]];
-const line = (p: number[][]) => p.map(([x, y]) => `${x},${-y}`).join(' L');
 ---
-<figure>
-  <svg viewBox="-6900 -4600 13800 9200" role="img" aria-label="A round field seen from above. The route goes one big lap along the edge and then back and forth in straight parallel passes.">
-    <path class="field" d={`M${line(field)} Z`} />
-    <path class="lap" d={`M${line(lap)}`} />
-    <path class="move" d={`M${line([lap.at(-1)!, passes[0]])}`} />
-    <path class="passes" d={`M${line(passes)}`} />
-    <circle class="bot" r="150" style={`offset-path: path('M${line(lap)} L${line(passes)}')`} />
-  </svg>
-  <figcaption><span class="key a"></span>First one big lap along the edge<span class="key b"></span>Then straight, parallel passes. Drawn with our own route planner.</figcaption>
+<figure id="robot-run">
+  <div class="stage">
+    <canvas class="far" width="900" height="900" role="img" aria-label="Simulation seen from above: a small farm robot drives one big lap around a round field and then covers the rest in straight, parallel passes."></canvas>
+    <div>
+      <canvas class="near" width="600" height="600" role="img" aria-label="Close-up of the robot. The lights on its boom switch off, one section at a time, when it crosses ground it has already covered."></canvas>
+      <p>Close-up</p>
+    </div>
+  </div>
+  <ul>
+    <li><i class="lit"></i>Lights on: fertilising</li>
+    <li><i class="dark"></i>Lights off: already done</li>
+    <li><i class="done"></i>Fertilised</li>
+  </ul>
+  <figcaption>A simulation on the route from our own planner. First one big lap along the edge, then straight, parallel passes.</figcaption>
+  <button class="btn" type="button">Pause</button>
 </figure>
+<script>
+  import { BOOM, drive, FIELD, onBoom, ROUTE, type Point, type Pose } from '../lib/robot';
+  const root = document.querySelector<HTMLElement>('#robot-run')!;
+  const [far, near] = [...root.querySelectorAll('canvas')];
+  const button = root.querySelector('button')!;
+  const { poses } = drive();
+  const SIZE = 9000, PX = 0.2, SECTION = BOOM / 3; // the painted field is kept at 0.2 px per mm
+
+  const outline = (c: CanvasRenderingContext2D, pts: Point[]) => { c.beginPath(); pts.forEach(([x, y]) => c.lineTo(x, y)); };
+  const ground = document.createElement('canvas');
+  ground.width = ground.height = SIZE * PX;
+  const soil = ground.getContext('2d')!;
+  // World: x to the right, y up, the middle of the field in the middle.
+  soil.setTransform(PX, 0, 0, -PX, ground.width / 2, ground.height / 2);
+
+  function clear() {
+    soil.clearRect(-SIZE, -SIZE, 2 * SIZE, 2 * SIZE);
+    outline(soil, FIELD); soil.fillStyle = '#fff'; soil.fill();
+    outline(soil, ROUTE); soil.strokeStyle = '#d3d8ea'; soil.lineWidth = 22; soil.stroke();
+  }
+  function paint(from: Pose, to: Pose) {
+    soil.fillStyle = soil.strokeStyle = '#b9c4ff'; soil.lineWidth = 6;
+    to.on.forEach((lit, s) => {
+      if (!lit) return;
+      const l = (1.5 - s) * SECTION, r = l - SECTION;
+      outline(soil, [onBoom(from, l, -12), onBoom(from, r, -12), onBoom(to, r), onBoom(to, l)]);
+      soil.closePath(); soil.fill(); soil.stroke();
+    });
+  }
+
+  function robot(c: CanvasRenderingContext2D, { x, y, a, on }: Pose, close: boolean) {
+    const box = (x0: number, y0: number, w: number, h: number, r: number, fill: string) => { c.beginPath(); c.roundRect(x0, y0, w, h, r); c.fillStyle = fill; c.fill(); };
+    c.save();
+    c.translate(x, y); c.rotate(a);
+    // The boom is at x = 0 and the robot drives towards positive x.
+    for (const wx of [40, 215]) for (const wy of [-128, 82]) {
+      box(wx, wy, 104, 46, 14, '#0a1230');
+      if (close) for (let t = 12; t < 100; t += 16) box(wx + t, wy + 4, 5, 38, 2, '#3a4366');
+    }
+    box(28, -84, 306, 168, 26, '#c62f2b');
+    box(52, -66, 250, 132, 16, '#ffc21a');
+    box(-6, -14, 70, 28, 4, '#0a1230');
+    c.beginPath(); c.arc(190, 0, 50, 0, 7); c.fillStyle = '#0a1230'; c.fill();
+    c.beginPath(); c.arc(190, 0, 31, 0, 7); c.fillStyle = '#313a5e'; c.fill();
+    box(308, -56, 20, 28, 8, '#fff3c4'); box(308, 28, 20, 28, 8, '#fff3c4');
+    box(-24, -BOOM / 2 - 8, 48, BOOM + 16, 12, '#0a1230');
+    on.forEach((lit, s) => {
+      const top = (1.5 - s) * SECTION;
+      if (!close) { box(-11, top - SECTION + 8, 22, SECTION - 16, 8, lit ? '#ffe14d' : '#4a5270'); return; }
+      for (let i = 0; i < 8; i++) {
+        const ly = top - (i + 0.5) * (SECTION / 8);
+        if (lit) { c.beginPath(); c.arc(0, ly, 17, 0, 7); c.fillStyle = '#ffe14d55'; c.fill(); }
+        c.beginPath(); c.arc(0, ly, 7.5, 0, 7); c.fillStyle = lit ? '#ffe14d' : '#4a5270'; c.fill();
+      }
+    });
+    c.restore();
+  }
+
+  function view(canvas: HTMLCanvasElement, cx: number, cy: number, width: number, pose: Pose, close: boolean) {
+    const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2));
+    if (!size) return;
+    if (canvas.width !== size) canvas.width = canvas.height = size;
+    const c = canvas.getContext('2d')!, k = size / width;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, size, size);
+    c.setTransform(k, 0, 0, k, size / 2 - cx * k, size / 2 + cy * k);
+    c.drawImage(ground, -SIZE / 2, -SIZE / 2, SIZE, SIZE);
+    c.scale(1, -1);
+    robot(c, pose, close);
+  }
+
+  let at = 0, drawn = 0, last = 0, rest = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, frame = 0;
+  const label = () => (button.textContent = playing ? 'Pause' : 'Play');
+  function show() {
+    const i = Math.min(poses.length - 1, Math.floor(at)), p = poses[i];
+    while (drawn < i) { paint(poses[drawn], poses[drawn + 1]); drawn++; }
+    view(far, 0, 0, 8700, p, false);
+    const [mx, my] = onBoom(p, 0, 120); // keep the whole robot in the close-up
+    view(near, mx, my, 980, p, true);
+  }
+  function tick(t: number) {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (at < poses.length - 1) at += dt * 85;
+    else if ((rest += dt) > 3) { at = drawn = rest = 0; clear(); }
+    show();
+    frame = requestAnimationFrame(tick);
+  }
+  function run() {
+    cancelAnimationFrame(frame);
+    if (playing && seen) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+  button.addEventListener('click', () => { playing = !playing; label(); run(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) show(); run(); }).observe(root);
+  addEventListener('resize', show);
+  clear(); label();
+  if (!playing) at = 1816; // a still picture where it crosses its own track
+  show();
+</script>
 <style>
-  svg { display: block; width: 100%; height: auto; background: #eef1ff; border-radius: 18px; }
-  .field { fill: #fff; stroke: none; }
-  path { fill: none; stroke-width: 62; stroke-linejoin: round; stroke-linecap: round; }
-  .lap { stroke: var(--ink); }
-  .passes { stroke: var(--blue); }
-  .move { stroke: var(--grey); stroke-width: 34; stroke-dasharray: 110 150; }
-  .bot { fill: #fff; stroke: var(--ink); stroke-width: 62; animation: drive 45s linear infinite; }
-  @keyframes drive { to { offset-distance: 100%; } }
-  @media (prefers-reduced-motion: reduce) { .bot { animation: none; } }
-  figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--soft); }
-  .key { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
-  .a { background: var(--ink); }
-  .b { background: var(--blue); margin-left: 20px; }
+  figure { container-type: inline-size; }
+  .stage { display: grid; grid-template-columns: 1.75fr 1fr; gap: 28px; align-items: center; background: #eef1ff; border-radius: 18px; padding: 20px 32px 20px 20px; }
+  canvas { display: block; width: 100%; aspect-ratio: 1; }
+  .near { border-radius: 50%; border: 4px solid var(--ink); background: #eef1ff; }
+  .stage p { text-align: center; font-size: 0.9375rem; color: var(--soft); margin-top: 10px; }
+  @container (max-width: 560px) {
+    .stage { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
+    .stage div { width: 68%; margin-inline: auto; }
+  }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; padding: 0; margin-top: 14px; font-size: 0.9375rem; }
+  li { display: flex; align-items: center; gap: 8px; margin: 0 !important; }
+  i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink); background: #ffe14d; }
+  .dark { background: #4a5270; }
+  .done { border: 0; border-radius: 3px; background: var(--pale); }
+  figcaption { margin-top: 8px; font-size: 0.9375rem; color: var(--soft); max-width: 60ch; }
+  button { margin-top: 14px; }
 </style>
