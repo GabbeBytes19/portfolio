@@ -12,19 +12,35 @@ when: Spring 2026
 role: Bachelor thesis, in a group of six
 ---
 import { Image } from 'astro:assets';
+import RobotRoute from '../../components/RobotRoute.astro';
 import robot from '../../assets/autonomous-robot.jpg';
 
-The field is a room with cameras in the ceiling, which tell the robot where it is and which way it is facing. It first drives one lap around the edge, then goes back and forth in parallel passes until the field is covered.
+Cameras in the ceiling tell the robot where it is and which way it is facing. A Raspberry Pi plans the route, follows it and looks for obstacles. A microcontroller drives the wheels and a row of lights that stands in for the fertiliser.
 
 <figure class="photo">
   <Image src={robot} alt="The robot on a grey floor: a small four-wheeled vehicle with a LiDAR on top and an arm with a row of lights to one side." widths={[640, 1100]} sizes="(max-width: 900px) 92vw, 860px" />
-  <figcaption>The LiDAR sits on top. The arm with lights stands in for the fertiliser.</figcaption>
+  <figcaption>The LiDAR sits on top. The arm with lights stands in for the fertiliser. Photo: Melker Hedrén.</figcaption>
 </figure>
+
+## Choosing the method
+
+Early in the project, a teammate and I wrote the study that decided how the robot should plan and steer.
+
+- **Route:** we compared A*, Dijkstra's algorithm and coverage path planning. The first two find the shortest way between two points. A field has to be covered, so we chose coverage path planning.
+- **Steering:** we compared pure pursuit and Stanley, using published tests. Pure pursuit stayed closer to the route and steered more smoothly, for about the same computing time.
+
+## Covering the field
+
+<RobotRoute />
+
+Pure pursuit steers towards a point a little further along the route. How far ahead that point should be took many tests to get right. If it was too close, the robot could pass it before picking the next one, and then it drove unpredictably.
 
 ## Steering around obstacles
 
-The LiDAR looks for obstacles ahead. When something blocks the route, the blocked part is replaced with a half circle around it, and the robot then carries on along its original route.
+The LiDAR looks for obstacles up to 1.5 metres ahead. Stray points are dropped as noise, and points close together are grouped into one obstacle. When something blocks the route, the blocked part is replaced with a half circle around it, and the robot then carries on along its original route.
 
-## Not fertilising twice
+## How it went
 
-The arm has three sections that switch on and off separately, so the robot can avoid fertilising the same spot twice.
+The robot covered about 90% of the field and fertilised about 10% twice, in two and a half to three minutes. The arm has three sections that switch on and off separately, to avoid fertilising the same spot twice.
+
+The next step would be to plan a new route for the rest of the field when an obstacle appears, instead of going back to the old one.

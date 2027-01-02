@@ -1,0 +1,30 @@
+---
+// The route Reglering/cpp.py makes for the field in Reglering/bana.json (6 by 3 m, lengths in mm).
+const flip = (p: number[][]) => p.map(([x, y]) => `${x + 3000},${-y}`).join(' L');
+const lap = flip([[2750, -250], [2750, -2750], [-2750, -2750], [-2750, -250], [2750, -250]]);
+const passes = flip([[-2250, -750], [2250, -750], [2250, -1200], [-2250, -1200], [-2250, -1650], [2250, -1650], [2250, -2100], [-2250, -2100]]);
+---
+<figure>
+  <svg viewBox="-20 -20 6040 3040" role="img" aria-label="A rectangular field seen from above. The route goes one lap along the edge and then back and forth in four parallel passes.">
+    <rect width="6000" height="3000" rx="60" fill="#eef1ff" />
+    <path class="lap" d={`M${lap}`} />
+    <path class="move" d={`M${flip([[2750, -250], [-2250, -750]])}`} />
+    <path class="passes" d={`M${passes}`} />
+    <circle class="bot" r="95" style={`offset-path: path('M${lap} L${passes}')`} />
+  </svg>
+  <figcaption><span class="key a"></span>First a lap along the edge<span class="key b"></span>Then parallel passes. This is the route our planner makes for a field of 6 by 3 metres.</figcaption>
+</figure>
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  path { fill: none; stroke-width: 42; stroke-linejoin: round; stroke-linecap: round; }
+  .lap { stroke: var(--ink); }
+  .passes { stroke: var(--blue); }
+  .move { stroke: var(--grey); stroke-width: 20; stroke-dasharray: 70 90; }
+  .bot { fill: #fff; stroke: var(--ink); stroke-width: 42; animation: drive 22s linear infinite; }
+  @keyframes drive { to { offset-distance: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .bot { animation: none; } }
+  figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--soft); }
+  .key { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+  .a { background: var(--ink); }
+  .b { background: var(--blue); margin-left: 20px; }
+</style>
