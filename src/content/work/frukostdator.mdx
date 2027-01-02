@@ -16,7 +16,7 @@ imageAlt: The Frukostdatorn exhibit, a screen and barcode reader between shelves
 import { Image } from 'astro:assets';
 import FrukostDemo from '../../components/FrukostDemo.astro';
 import museum from '../../assets/frukostdatorn-museum.jpg';
-import miljo from '../../assets/miljodatorn.png';
+import miljo from '../../assets/miljodatorn.jpg';
 
 Frukostdator answers a question a ten-year-old might actually ask: how far could I run on this breakfast? A visitor enters their age, scans food with a barcode reader and gets the answer as a distance to a real place near Linköping. Sugar is shown as a stack of cubes against the recommended limit.
 
@@ -28,8 +28,8 @@ Frukostdator answers a question a ten-year-old might actually ask: how far could
 Its sibling, Miljödator, uses the same foods to show greenhouse gases, land use and freshwater, compared with everyday things like driving or showering.
 
 <figure class="photo">
-  <Image src={miljo} alt="Result screen from Miljödator with three ring charts: 0.58 kg of greenhouse gases, 0.98 square metres of land and 13 litres of freshwater, next to a red, angry planet." widths={[640, 1100, 1720, 2400]} sizes="(max-width: 900px) 92vw, 860px" />
-  <figcaption>Miljödatorn, in Swedish. Result for milk, an egg, cheese, rye bread and a banana.</figcaption>
+  <Image src={miljo} alt="The Miljödatorn exhibit: a screen with bar charts of greenhouse gases, land use and freshwater per kilogram of food, above a barcode reader." widths={[640, 1100, 1720]} sizes="(max-width: 900px) 92vw, 860px" />
+  <figcaption>Miljödatorn at the museum, comparing the impact of different foods per kilogram.</figcaption>
 </figure>
 
 ## Try it
