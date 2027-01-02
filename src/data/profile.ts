@@ -55,7 +55,7 @@ export const education: Row[] = [
     when: '2023 – 2028',
     title: 'Linköping University',
     role: 'M.Sc. Applied Physics and Electrical Engineering',
-    text: 'Master’s profile in financial mathematics. Expected graduation 2028.',
+    text: 'Master’s profile in financial mathematics. Expected graduation 2028. Member of LiU AI Society.',
   },
   {
     when: 'Autumn 2026',

@@ -10,14 +10,21 @@ when: "2026"
 role: Consultant at Unitalent, in a team of two
 tools: Python, PyQt5, React
 repo: https://github.com/GabbeBytes19/Frukostdator
-image: ../../assets/frukostdator.png
-imageAlt: Result screen from Frukostdator with energy, running distance, sugar, fat and protein for a breakfast.
+image: ../../assets/frukostdatorn-card.jpg
+imageAlt: The Frukostdatorn exhibit, a screen and barcode reader between shelves of model breakfast foods.
 ---
+import { Image } from 'astro:assets';
 import FrukostDemo from '../../components/FrukostDemo.astro';
+import museum from '../../assets/frukostdatorn-museum.jpg';
 
 Frukostdator answers a question a ten-year-old might actually ask: how far could I run on this breakfast? A visitor enters their age, scans food with a barcode reader and gets the answer as a distance to a real place near Linköping. Sugar is shown as a stack of cubes against the recommended limit.
 
 Its sibling, Miljödator, uses the same foods to show greenhouse gases, land use and freshwater, compared with everyday things like driving or showering.
+
+<figure class="photo">
+  <Image src={museum} alt="The Frukostdatorn exhibit in a red room, with a pink sign, a screen, a barcode reader and eighteen shelves with model breakfast foods." widths={[640, 1100, 1600]} sizes="(max-width: 900px) 92vw, 800px" />
+  <figcaption>Frukostdatorn at Fenomenmagasinet. Visitors scan the food on the shelves.</figcaption>
+</figure>
 
 ## Try it
 
